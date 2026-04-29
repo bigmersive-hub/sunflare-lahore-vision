@@ -15,6 +15,7 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
   const [authed, setAuthed] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [roleCheckError, setRoleCheckError] = useState<string | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [search, setSearch] = useState("");
 
@@ -32,12 +33,38 @@ export default function Admin() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  const checkAdmin = async (userId: string) => {
-    const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
+  const checkAdmin = async (userId: string, attempt = 0): Promise<void> => {
+    setRoleCheckError(null);
+
+    const { data, error } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId)
+      .eq("role", "admin")
+      .maybeSingle();
+
+    if (error) {
+      if (attempt < 4) {
+        window.setTimeout(() => {
+          void checkAdmin(userId, attempt + 1);
+        }, 1200 * (attempt + 1));
+        return;
+      }
+
+      setRoleCheckError("We couldn't verify admin access right now. Please try again.");
+      setLoading(false);
+      return;
+    }
+
     const ok = !!data;
     setIsAdmin(ok);
-    if (ok) await fetchLeads();
-    else setLoading(false);
+
+    if (ok) {
+      await fetchLeads();
+      return;
+    }
+
+    setLoading(false);
   };
 
   const fetchLeads = async () => {
@@ -72,6 +99,17 @@ export default function Admin() {
 
   if (loading) return <CenterLoader />;
   if (!authed) return <Navigate to="/admin/login" replace />;
+  if (roleCheckError) return (
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+      <h1 className="font-display text-3xl mb-2">Admin check unavailable</h1>
+      <p className="text-solar-text-muted mb-6">{roleCheckError}</p>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <Button onClick={() => window.location.reload()}>Try again</Button>
+        <Button variant="outline" onClick={() => supabase.auth.signOut()}><LogOut className="h-4 w-4 mr-2" /> Sign out</Button>
+      </div>
+    </div>
+  );
+
   if (!isAdmin) return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
       <h1 className="font-display text-3xl mb-2">Not Authorized</h1>
