@@ -1,98 +1,78 @@
-# Big Tech Solar — Futuristic Marketing Site (11 pages)
+# Connect Leads → Privyr CRM (WhatsApp-first)
 
-A premium, multi-page React site for Big Tech Solar (Lahore). Modeled on the SunPower aesthetic — deep navy + solar orange, Playfair Display headings, Nunito Sans body — and elevated with subtle futuristic motion: animated mesh gradients in heroes, soft orange glow on CTAs, glassmorphism cards, scroll-triggered fade-ups, and an animated 24-hour solar cycle graphic. Lead forms save to a database with a private admin dashboard, and a floating WhatsApp button is always one tap away.
+Replace the broken admin dashboard with a **Privyr webhook integration** so every form submission lands directly in your Privyr inbox — ready to WhatsApp, call, or assign on your phone. No login pages, no dashboard to maintain.
 
-## Real details baked in
-- **WhatsApp / Phone:** `+92 328 4415567` (click-to-call + WhatsApp deep link everywhere)
-- **Office address:** `96-M LDA Avenue One, Raiwind Road, Lahore` — used on Contact page + Google Maps embed + Footer
-- **Founder, install photos:** clean placeholders for now (easy swap later)
+## How Privyr Integration Works
 
-## Visual system (site-wide)
-- **Colors:** Deep navy `#0A1628`, secondary `#0D1E35`, light gray `#F7F9FC`, solar orange `#FF6B2C`, text `#1A1A2E` / `#FFFFFF` / `#6B7280`
-- **Typography:** Playfair Display (display headings) + Nunito Sans (body & UI), 0.15em tracking on all-caps labels
-- **Futuristic touches** (additive, not loud):
-  - Animated mesh-gradient hero backgrounds (slow drifting orange/navy blobs behind imagery)
-  - Soft orange glow halo on primary CTAs (subtle pulse on hover)
-  - Glassmorphism cards on dark sections (frosted blur + thin orange border)
-  - Scroll-triggered fade-up + slight scale on every section
-  - Animated 24-hour solar cycle graphic on "How Solar Works" (sun arcs across, panels pulse, battery fills)
-  - Animated counter stats (numbers tick up when in view)
-  - Smooth navbar transition: transparent → solid navy with blur on scroll
-- **Layout:** SunPower-style alternating image/text two-columns, max-width 1200px, generous 96px section padding, fully responsive
+Privyr provides a **unique webhook URL** per lead source (under: Privyr app → Integrations → "API / Web Form" → "Connect New Lead Source"). When we POST a JSON payload to that URL, the lead appears in your Privyr inbox within seconds with:
+- One-tap WhatsApp message (with personalized template)
+- One-tap call button
+- Auto-assignment + follow-up reminders
+- Full lead history
 
-## Navbar (every page)
-- Your Big Tech Solar logo on a clean white pill background (so the black text stays crisp on the dark navy bar)
-- Dropdown nav:
-  - **Residential Solar** → How Solar Works · Installation Process
-  - **Energy Solutions** → Better Solar Panels · Solar Battery Storage
-  - **About** → About Us · Our History · Why Big Tech Solar
-  - **Support** → Contact Us · Talk to an Expert
-- Right side: orange "Get Started" CTA (opens quote dialog)
-- Mobile: full-screen overlay menu, same structure
-- Floating WhatsApp button bottom-right on every page → opens chat with `+92 328 4415567`
+## What I'll Build
 
-## The 11 pages
-1. **Home** `/` — Hero carousel (3 slides), Vision, Solutions grid, Savings calculator input, Stats bar, Testimonials, Final CTA
-2. **Residential Solar** `/residential-solar` — Why us, Reliable Panels, Battery Storage, Quality, Local Expertise, Financing, CTA
-3. **How Solar Works** `/how-solar-works` — 5-step explainer + animated day-to-night cycle + FAQ accordion
-4. **Installation Process** `/installation-process` — 7-step vertical timeline + horizontal week-by-week timeline + testimonial
-5. **Better Solar Panels** `/solar-panels` — Commitment, Mono PERC, storage, warranties, brands grid (LONGi, JA, Canadian, Jinko)
-6. **Solar Battery Storage** `/battery-storage` — Intelligent control, LiFePO4, vs-generator comparison, hybrid inverter, monitoring
-7. **About Us** `/about` — Three pillars, Founder (placeholder), stats bar
-8. **Our History** `/about/history` — Year-by-year timeline + future vision
-9. **Why Big Tech Solar** `/about/why-big-tech-solar` — Vision, Perspective, 6 commitments, 3 differentiators
-10. **Contact Us** `/contact` — Lead form + contact info (phone, WhatsApp, address, hours) + Google Maps embed of 96-M LDA Avenue One + 3 support cards
-11. **Talk to an Expert** `/talk-to-expert` — What-to-expect steps, booking form, why-consult, direct contact
+### 1. Lead delivery flow (replace current Supabase insert)
+When user submits the LeadForm:
+1. **POST to Privyr webhook** (primary delivery — lead lands in Privyr CRM)
+2. **Also save to Lovable Cloud `leads` table** (backup record, in case Privyr is unreachable)
+3. **Open WhatsApp** with pre-filled message to `+923284425567` as before (gives user instant confirmation feel)
+4. Show success toast
 
-All pages: full-bleed hero, alternating sections, bottom CTA, mobile-optimized.
+If Privyr POST fails, we still save to Cloud + open WhatsApp — no lead is ever lost.
 
-## Lead capture (forms + backend)
-Three lead forms (Home savings calculator, Contact, Talk to Expert) plus a global "Get a Free Quote" dialog launched from any "Get Started" button.
+### 2. Privyr payload format
+Standard JSON Privyr accepts:
+```json
+{
+  "name": "Ali Khan",
+  "phone": "+923001234567",
+  "email": "",
+  "source": "Website - /residential-solar",
+  "notes": "City: DHA | Property: Home | Bill: 30,000–60,000 | Message: ..."
+}
+```
 
-Each form does **two things at once**:
-1. **Saves to your database** (Lovable Cloud) — name, phone, city, property type, monthly bill, message, source page, timestamp
-2. **"Send via WhatsApp" button** — opens WhatsApp with the message pre-filled to `+92 328 4415567` for instant chat
+### 3. Remove broken admin
+- Delete `src/pages/Admin.tsx` and `src/pages/AdminLogin.tsx`
+- Remove `/admin` and `/admin/login` routes from `App.tsx`
+- Keep the `leads` table + RLS intact (used as backup log)
 
-After submit: success toast + thank-you state. Phone validation for Pakistan format.
+### 4. Where the webhook URL lives
+The Privyr webhook URL is **not a secret** (it's a unique unguessable URL, similar to a Zapier hook). Two options:
+- **(Recommended) Edge function**: We POST from a Supabase edge function so the URL stays server-side and we can add basic anti-spam / validation later. Webhook URL stored as a Cloud secret.
+- **Direct from browser**: Simpler, faster, but URL is visible in network tab. Privyr considers this acceptable for their web-form pattern.
 
-## Admin dashboard `/admin`
-- Login-gated (email/password via Lovable Cloud auth — only you can access)
-- Table of all leads, newest first, filterable by source page / property type / bill range
-- Click a row → full lead detail
-- Status updates: Contacted · Quoted · Won · Lost
-- Export to CSV
-- Mobile-friendly
+I recommend the **edge function** route — cleaner, future-proof, and lets us validate input before forwarding.
 
-## Assets & content
-- **Logo** baked into navbar + footer + favicon
-- **Hero & section imagery:** high-quality Unsplash solar/Lahore placeholders — easy to swap later
-- **Founder, install photos:** placeholder cards/images you can replace anytime
+## What You Need to Do (one-time, 2 minutes)
 
-## Technical notes (for reference)
+1. Open Privyr app → **Integrations** → **API / Web Form**
+2. Tap **Connect New Lead Source** → name it "Big Tech Solar Website"
+3. Copy the **webhook URL** Privyr gives you (looks like `https://hooks.privyr.com/...`)
+4. Paste it here — I'll add it as a secret and wire everything up
 
-- **Stack:** React 18 + Vite + TypeScript + Tailwind + shadcn/ui + react-router-dom
-- **Fonts:** `@fontsource/playfair-display` + `@fontsource/nunito-sans` via bun, imported in `main.tsx`, wired into `tailwind.config.ts`
-- **Design tokens:** All colors as HSL CSS variables in `index.css`; Tailwind extended with `solar-navy`, `solar-orange`, `solar-gray`, font families, custom keyframes (`mesh-drift`, `glow-pulse`, `fade-up`, `count-up`)
-- **Animations:** Tailwind keyframes + `IntersectionObserver` hook (no heavy libs), respects `prefers-reduced-motion`
-- **Backend (Lovable Cloud):**
-  - `leads` table (name, phone, city, property_type, monthly_bill, message, source_page, status, created_at)
-  - `user_roles` table + `app_role` enum + `has_role()` security-definer function (separate roles table — never on profile, prevents privilege escalation)
-  - RLS: public can INSERT into `leads`; only users with `admin` role can SELECT/UPDATE
-  - Email/password auth for admin login
-- **Contact constants:** `src/lib/contact.ts` exports phone, WhatsApp, address — single source of truth
-- **WhatsApp deep link:** `https://wa.me/923284415567?text={encoded message}`
-- **Routing:** All 11 routes + `/admin` + `/admin/login` registered in `App.tsx` above the catch-all
-- **Shared components:** `Navbar`, `Footer`, `WhatsAppFAB`, `Hero`, `SectionTwoCol`, `QuoteDialog`, `LeadForm`, `StatsBar`, `Testimonials`, `CTASection`
-- **Performance:** Images lazy-loaded, fonts subset, animations gated by reduced-motion preference
+## Technical Details
 
-## Build order
-1. Design system (colors, fonts, tokens, keyframes) + shared components (Navbar, Footer, WhatsAppFAB, QuoteDialog, LeadForm, Hero, SectionTwoCol)
-2. Home page (proves the visual system end-to-end)
-3. Lovable Cloud: `leads` table, auth, `user_roles`, RLS policies
-4. Pages 2–6 (Residential, How It Works, Installation, Panels, Batteries)
-5. Pages 7–9 (About cluster)
-6. Pages 10–11 (Contact with embedded Maps for 96-M LDA Avenue One, Talk to Expert)
-7. Admin dashboard at `/admin` with login + leads table + status updates + CSV export
-8. Mobile pass on every page + favicon + final polish
+- **New edge function**: `supabase/functions/submit-lead/index.ts` — validates input (Zod), inserts into `leads` table, forwards to Privyr webhook, returns success
+- **Modified file**: `src/components/site/LeadForm.tsx` — calls `supabase.functions.invoke("submit-lead", ...)` instead of direct table insert
+- **Deleted files**: `src/pages/Admin.tsx`, `src/pages/AdminLogin.tsx`
+- **Modified file**: `src/App.tsx` — remove admin routes
+- **New secret**: `PRIVYR_WEBHOOK_URL` (added via add_secret tool after you paste it)
+- **DB**: no schema changes; existing `leads` table + "Anyone can submit a lead" INSERT policy still used by the edge function as a backup log
 
-Approve and I'll start building.
+## Order of Execution Once You Share the URL
+
+1. Add `PRIVYR_WEBHOOK_URL` secret
+2. Create `submit-lead` edge function
+3. Update `LeadForm` to call the edge function
+4. Remove admin pages + routes
+5. Test a submission end-to-end
+
+## Question
+
+Please confirm:
+1. **Paste your Privyr webhook URL** (from Integrations → API / Web Form), and
+2. Confirm you want the **edge function approach** (recommended) vs. direct browser POST.
+
+Once you reply with the URL, I'll have it live in one round.
