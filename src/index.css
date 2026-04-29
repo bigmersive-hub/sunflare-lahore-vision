@@ -8,35 +8,59 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    /* Brand: Big Tech Solar */
+    /* Solar Navy #0A1628, Secondary #0D1E35, Solar Orange #FF6B2C, Light Gray #F7F9FC */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 230 38% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 230 38% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 230 38% 14%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 17 100% 59%;            /* Solar Orange #FF6B2C */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 22 100% 65%;       /* Lighter orange for glow */
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 215 60% 10%;          /* Solar Navy */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 218 33% 97%;              /* #F7F9FC */
+    --muted-foreground: 220 9% 46%;    /* #6B7280 */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 17 100% 59%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 218 18% 91%;             /* #E5E8ED */
+    --input: 218 18% 91%;
+    --ring: 17 100% 59%;
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
+
+    /* Brand tokens */
+    --solar-navy: 215 60% 10%;         /* #0A1628 */
+    --solar-navy-2: 215 58% 13%;       /* #0D1E35 */
+    --solar-orange: 17 100% 59%;
+    --solar-orange-glow: 22 100% 65%;
+    --solar-gray: 218 33% 97%;
+    --solar-text: 230 38% 14%;
+    --solar-text-muted: 220 9% 46%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(215 60% 10% / 0.2) 0%, hsl(215 60% 10% / 0.85) 100%);
+    --gradient-orange: linear-gradient(135deg, hsl(var(--solar-orange)) 0%, hsl(var(--solar-orange-glow)) 100%);
+    --gradient-mesh: radial-gradient(at 20% 30%, hsl(17 100% 59% / 0.25) 0px, transparent 50%),
+                     radial-gradient(at 80% 70%, hsl(215 70% 25% / 0.5) 0px, transparent 50%),
+                     radial-gradient(at 50% 100%, hsl(22 100% 65% / 0.15) 0px, transparent 50%);
+
+    /* Shadows & glows */
+    --shadow-glow: 0 0 40px hsl(var(--solar-orange) / 0.45);
+    --shadow-card: 0 10px 30px -12px hsl(215 60% 10% / 0.18);
+    --shadow-elegant: 0 20px 60px -20px hsl(215 60% 10% / 0.3);
 
     --sidebar-background: 0 0% 98%;
 
@@ -56,7 +80,7 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 215 60% 10%;
     --foreground: 210 40% 98%;
 
     --card: 222.2 84% 4.9%;
@@ -100,6 +124,78 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: "Playfair Display", Georgia, serif; }
+  .font-body { font-family: "Nunito Sans", ui-sans-serif, system-ui, sans-serif; }
+  .text-balance { text-wrap: balance; }
+
+  .label-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+
+  .bg-mesh {
+    background-image: var(--gradient-mesh);
+  }
+
+  .glass {
+    background: hsl(0 0% 100% / 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .glass-orange {
+    background: hsl(0 0% 100% / 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(var(--solar-orange) / 0.35);
+  }
+
+  .glow-orange {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .container-bts {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .section-pad {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  @media (min-width: 768px) {
+    .section-pad { padding-top: 6rem; padding-bottom: 6rem; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .animate-mesh-drift, .animate-glow-pulse, .animate-sun-arc { animation: none !important; }
   }
 }
