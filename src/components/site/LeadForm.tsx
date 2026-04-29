@@ -90,18 +90,21 @@ export function LeadForm({
     }
 
     setSubmitting(true);
-    const { error } = await supabase.from("leads").insert({
-      name: form.name.trim(),
-      phone: form.phone.trim(),
-      city: form.city.trim() || null,
-      property_type: form.property_type || null,
-      monthly_bill: form.monthly_bill || null,
-      message: form.message.trim() || null,
-      source_page: loc.pathname,
+    const { data, error } = await supabase.functions.invoke("submit-lead", {
+      body: {
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        city: form.city.trim() || null,
+        property_type: form.property_type || null,
+        monthly_bill: form.monthly_bill || null,
+        message: form.message.trim() || null,
+        source_page: loc.pathname,
+      },
     });
     setSubmitting(false);
 
-    if (error) {
+    const ok = !error && data && (data as { ok?: boolean }).ok !== false;
+    if (!ok) {
       toast({
         title: "Couldn't submit just now",
         description: "Please try again or message us on WhatsApp.",
