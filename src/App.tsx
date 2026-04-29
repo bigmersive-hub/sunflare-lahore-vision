@@ -7,8 +7,6 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Contact from "./pages/Contact.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
-import Admin from "./pages/Admin.tsx";
-import AdminLogin from "./pages/AdminLogin.tsx";
 import { IMG } from "@/lib/images";
 
 const queryClient = new QueryClient();
@@ -31,8 +29,6 @@ const App = () => (
           <Route path="/about/why-big-tech-solar" element={<ComingSoon title="Why Big Tech Solar" eyebrow="What Sets Us Apart" subtitle="Premium products, certified installs, lifetime support." image={IMG.heroPremium} />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/talk-to-expert" element={<ComingSoon title="Talk to a Solar Expert" eyebrow="Free Consultation" subtitle="Personalized advice from Lahore-based solar specialists — no obligation." image={IMG.heroConsultant} />} />
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<Admin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
