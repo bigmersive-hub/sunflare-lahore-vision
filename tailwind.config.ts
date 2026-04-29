@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -57,6 +58,27 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        "solar-navy": "hsl(var(--solar-navy))",
+        "solar-navy-2": "hsl(var(--solar-navy-2))",
+        "solar-orange": "hsl(var(--solar-orange))",
+        "solar-orange-glow": "hsl(var(--solar-orange-glow))",
+        "solar-gray": "hsl(var(--solar-gray))",
+        "solar-text": "hsl(var(--solar-text))",
+        "solar-text-muted": "hsl(var(--solar-text-muted))",
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', "Georgia", "serif"],
+        body: ['"Nunito Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      backgroundImage: {
+        "gradient-orange": "var(--gradient-orange)",
+        "gradient-hero": "var(--gradient-hero)",
+        "gradient-mesh": "var(--gradient-mesh)",
+      },
+      boxShadow: {
+        glow: "var(--shadow-glow)",
+        card: "var(--shadow-card)",
+        elegant: "var(--shadow-elegant)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -80,10 +102,36 @@ export default {
             height: "0",
           },
         },
+        "mesh-drift": {
+          "0%, 100%": { transform: "translate(0,0) scale(1)" },
+          "50%": { transform: "translate(2%, -1%) scale(1.05)" },
+        },
+        "glow-pulse": {
+          "0%, 100%": { boxShadow: "0 0 0 0 hsl(var(--solar-orange) / 0.45)" },
+          "50%": { boxShadow: "0 0 40px 8px hsl(var(--solar-orange) / 0.35)" },
+        },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(20px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "sun-arc": {
+          "0%": { transform: "translateX(-40%) translateY(20%)" },
+          "50%": { transform: "translateX(50%) translateY(-30%)" },
+          "100%": { transform: "translateX(140%) translateY(20%)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "mesh-drift": "mesh-drift 18s ease-in-out infinite",
+        "glow-pulse": "glow-pulse 3s ease-in-out infinite",
+        "fade-up": "fade-up 0.8s ease-out both",
+        "sun-arc": "sun-arc 12s ease-in-out infinite",
+        shimmer: "shimmer 3s linear infinite",
       },
     },
   },
