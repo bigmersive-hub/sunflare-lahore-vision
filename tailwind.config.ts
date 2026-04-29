@@ -62,6 +62,7 @@ export default {
         "solar-navy-2": "hsl(var(--solar-navy-2))",
         "solar-orange": "hsl(var(--solar-orange))",
         "solar-orange-glow": "hsl(var(--solar-orange-glow))",
+        "solar-sky": "hsl(var(--solar-sky))",
         "solar-gray": "hsl(var(--solar-gray))",
         "solar-text": "hsl(var(--solar-text))",
         "solar-text-muted": "hsl(var(--solar-text-muted))",

@@ -9,58 +9,62 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Brand: Big Tech Solar */
-    /* Solar Navy #0A1628, Secondary #0D1E35, Solar Orange #FF6B2C, Light Gray #F7F9FC */
+    /* Palette derived from Big Tech Solar logo:
+       Sun Orange #FF8A1F, Sun Glow #FFD24A,
+       Panel Navy #0B0F1A, Panel Steel #2A3A4F, Panel Sky #B8CDDB,
+       Warm Off-white #FAF7F2 */
     --background: 0 0% 100%;
-    --foreground: 230 38% 14%;
+    --foreground: 222 40% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 230 38% 14%;
+    --card-foreground: 222 40% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 230 38% 14%;
+    --popover-foreground: 222 40% 7%;
 
-    --primary: 17 100% 59%;            /* Solar Orange #FF6B2C */
+    --primary: 28 100% 56%;            /* Sun Orange #FF8A1F */
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 22 100% 65%;       /* Lighter orange for glow */
+    --primary-glow: 45 100% 64%;       /* Sun Yellow #FFD24A */
 
-    --secondary: 215 60% 10%;          /* Solar Navy */
+    --secondary: 222 40% 7%;           /* Panel Navy #0B0F1A */
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 218 33% 97%;              /* #F7F9FC */
-    --muted-foreground: 220 9% 46%;    /* #6B7280 */
+    --muted: 38 33% 97%;               /* Warm Off-white #FAF7F2 */
+    --muted-foreground: 213 16% 42%;   /* Cool Slate #5A6A7E */
 
-    --accent: 17 100% 59%;
+    --accent: 28 100% 56%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 218 18% 91%;             /* #E5E8ED */
-    --input: 218 18% 91%;
-    --ring: 17 100% 59%;
+    --border: 216 16% 91%;             /* #E2E6EC */
+    --input: 216 16% 91%;
+    --ring: 28 100% 56%;
 
     --radius: 0.625rem;
 
     /* Brand tokens */
-    --solar-navy: 215 60% 10%;         /* #0A1628 */
-    --solar-navy-2: 215 58% 13%;       /* #0D1E35 */
-    --solar-orange: 17 100% 59%;
-    --solar-orange-glow: 22 100% 65%;
-    --solar-gray: 218 33% 97%;
-    --solar-text: 230 38% 14%;
-    --solar-text-muted: 220 9% 46%;
+    --solar-navy: 222 40% 7%;          /* Panel Navy #0B0F1A */
+    --solar-navy-2: 213 30% 24%;       /* Panel Steel #2A3A4F */
+    --solar-orange: 28 100% 56%;       /* Sun Orange #FF8A1F */
+    --solar-orange-glow: 45 100% 64%;  /* Sun Glow #FFD24A */
+    --solar-sky: 204 30% 79%;          /* Panel Sky #B8CDDB */
+    --solar-gray: 38 33% 97%;          /* Warm Off-white #FAF7F2 */
+    --solar-text: 222 40% 7%;
+    --solar-text-muted: 213 16% 42%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(215 60% 10% / 0.2) 0%, hsl(215 60% 10% / 0.85) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 40% 7% / 0.2) 0%, hsl(222 40% 7% / 0.85) 100%);
     --gradient-orange: linear-gradient(135deg, hsl(var(--solar-orange)) 0%, hsl(var(--solar-orange-glow)) 100%);
-    --gradient-mesh: radial-gradient(at 20% 30%, hsl(17 100% 59% / 0.25) 0px, transparent 50%),
-                     radial-gradient(at 80% 70%, hsl(215 70% 25% / 0.5) 0px, transparent 50%),
-                     radial-gradient(at 50% 100%, hsl(22 100% 65% / 0.15) 0px, transparent 50%);
+    --gradient-mesh: radial-gradient(at 20% 30%, hsl(28 100% 56% / 0.28) 0px, transparent 50%),
+                     radial-gradient(at 80% 70%, hsl(213 30% 24% / 0.55) 0px, transparent 50%),
+                     radial-gradient(at 50% 100%, hsl(45 100% 64% / 0.18) 0px, transparent 50%);
 
     /* Shadows & glows */
     --shadow-glow: 0 0 40px hsl(var(--solar-orange) / 0.45);
-    --shadow-card: 0 10px 30px -12px hsl(215 60% 10% / 0.18);
-    --shadow-elegant: 0 20px 60px -20px hsl(215 60% 10% / 0.3);
+    --shadow-card: 0 10px 30px -12px hsl(222 40% 7% / 0.18);
+    --shadow-elegant: 0 20px 60px -20px hsl(222 40% 7% / 0.3);
 
     --sidebar-background: 0 0% 98%;
 
