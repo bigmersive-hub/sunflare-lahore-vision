@@ -100,7 +100,10 @@ Deno.serve(async (req) => {
   // 2) Forward to Privyr CRM webhook (primary delivery)
   let privyrSent = false;
   let privyrError: string | null = null;
-  const privyrUrl = Deno.env.get("PRIVYR_WEBHOOK_URL");
+  const privyrUrl =
+    Deno.env.get("Privyr_Webhook_URL") ??
+    Deno.env.get("PRIVYR_WEBHOOK_URL") ??
+    Deno.env.get("PRIVYR_WEBHOOK_URL".toLowerCase());
 
   if (!privyrUrl) {
     privyrError = "PRIVYR_WEBHOOK_URL not configured";
