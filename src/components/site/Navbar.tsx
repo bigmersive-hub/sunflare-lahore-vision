@@ -74,7 +74,7 @@ export function Navbar() {
         <div className="container-bts flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-3 group" aria-label="Big Tech Solar — Home">
             <span className="bg-white rounded-full p-1.5 md:p-2 shadow-md transition-transform group-hover:scale-105">
-              <img src={logo} alt="Big Tech Solar" className="h-8 md:h-10 w-auto" />
+              <img src={logo} alt="Big Tech Solar" className="h-10 md:h-12 w-auto" />
             </span>
             <span className="hidden lg:block font-display text-white text-lg leading-tight">
               Big Tech <span className="text-solar-orange">Solar</span>
