@@ -1,5 +1,4 @@
 import { Star } from "lucide-react";
-import { TESTIMONIAL_AVATARS } from "@/lib/images";
 import { SectionHeader } from "./SectionHeader";
 
 const items = [
@@ -41,7 +40,12 @@ export function Testimonials() {
               </div>
               <blockquote className="text-solar-text leading-relaxed">"{t.quote}"</blockquote>
               <figcaption className="mt-5 flex items-center gap-3">
-                <img src={TESTIMONIAL_AVATARS[i]} alt="" loading="lazy" className="h-11 w-11 rounded-full object-cover" />
+                <div
+                  aria-hidden
+                  className="h-11 w-11 rounded-full bg-gradient-to-br from-solar-orange to-primary text-white flex items-center justify-center font-semibold"
+                >
+                  {t.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
+                </div>
                 <div>
                   <p className="font-semibold text-solar-text">{t.name}</p>
                   <p className="text-xs text-solar-text-muted">{t.area}</p>
