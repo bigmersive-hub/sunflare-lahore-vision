@@ -18,6 +18,10 @@ const NAV: NavGroup[] = [
     to: "/residential-solar",
   },
   {
+    label: "Commercial / Industrial",
+    to: "/commercial-industrial-solar",
+  },
+  {
     label: "Energy Solutions",
     items: [
       { label: "Better Solar Panels", to: "/solar-panels" },

@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound.tsx";
 import Contact from "./pages/Contact.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
 import ResidentialSolar from "./pages/ResidentialSolar.tsx";
+import CommercialSolar from "./pages/CommercialSolar.tsx";
 import { IMG } from "@/lib/images";
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/residential-solar" element={<ResidentialSolar />} />
+          <Route path="/commercial-industrial-solar" element={<CommercialSolar />} />
           <Route path="/how-solar-works" element={<ComingSoon title="How Solar Works" eyebrow="The Science, Simplified" subtitle="From sunlight to your AC, in 5 simple steps." image={IMG.heroSun} />} />
           <Route path="/installation-process" element={<ComingSoon title="Installation Process" eyebrow="What to Expect" subtitle="From first call to system go-live, in 7 clear steps." image={IMG.heroInstall} />} />
           <Route path="/solar-panels" element={<ComingSoon title="Better Solar Panels" eyebrow="Premium Hardware" subtitle="Tier-1 Mono PERC panels engineered for Lahore's climate." image={IMG.heroPanelsClose} />} />
