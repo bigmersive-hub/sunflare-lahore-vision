@@ -1,58 +1,87 @@
-## Plan: Rebrand site palette to match Big Tech Solar logo
+## About Us page — Big Tech Solar
 
-Before adding the Commercial/Industrial Solar page, swap the global color system so the entire site reflects the logo's palette.
+Build a full About page at `/about` centered on founder **Muhammad Awais Javed**, with embedded Google Maps, Google-style review highlights, and trust badges deployed site-wide.
 
-### Colors extracted from the logo
+---
 
-| Role | Source in logo | Hex | HSL |
-|---|---|---|---|
-| Primary (warm sun) | Sun orange edge | `#FF8A1F` | `28 100% 56%` |
-| Primary glow | Sun yellow center | `#FFD24A` | `45 100% 64%` |
-| Brand dark (navy/slate) | Panel dark cells & wordmark | `#0B0F1A` | `222 40% 7%` |
-| Brand dark-2 (steel blue) | Panel mid-tone | `#2A3A4F` | `213 30% 24%` |
-| Soft sky (panel highlights) | Light blue reflection on panels | `#B8CDDB` | `204 30% 79%` |
-| Background light | Page surface (warm off-white to harmonize with sun) | `#FAF7F2` | `38 33% 97%` |
-| Text | Brand dark | `#0B0F1A` | `222 40% 7%` |
-| Text muted | Cool slate | `#5A6A7E` | `213 16% 42%` |
-| Border | Cool gray | `#E2E6EC` | `216 16% 91%` |
+### 1. New page: `src/pages/About.tsx`
 
-The accent shifts from the current pure orange (`#FF6B2C`) to a slightly warmer, more golden orange that matches the logo's sun (`#FF8A1F` → glow `#FFD24A`). This gives gradients and glows a true sun-like feel.
+**Sections (top to bottom):**
 
-### Files to update
+1. **PageHero** — Eyebrow "Our Story", title "Powered by Purpose, Built on Trust", subtitle introducing Big Tech Solar as Lahore's most client-first solar company. Background uses existing `IMG.heroTeam` (will swap to founder photo once provided).
 
-1. **`src/index.css`** — replace the `:root` token values:
-   - `--primary` / `--accent` / `--ring` → `28 100% 56%`
-   - `--primary-glow` → `45 100% 64%`
-   - `--secondary` (and `--solar-navy`) → `222 40% 7%`
-   - `--solar-navy-2` → `213 30% 24%`
-   - `--solar-orange` → `28 100% 56%`
-   - `--solar-orange-glow` → `45 100% 64%`
-   - `--solar-gray` / `--muted` → `38 33% 97%` (warm off-white)
-   - `--foreground` / `--solar-text` → `222 40% 7%`
-   - `--solar-text-muted` / `--muted-foreground` → `213 16% 42%`
-   - `--border` / `--input` → `216 16% 91%`
-   - Update `--gradient-orange` to flow `#FF8A1F → #FFD24A` (sun-like).
-   - Update `--gradient-mesh` orange/yellow stops to match.
-   - Update `--shadow-glow` to use new orange.
-   - Add a new optional token `--solar-sky: 204 30% 79%` for subtle panel-highlight accents (used sparingly in card backgrounds / dividers).
+2. **Trust Badges Strip** — Horizontal row of 4 pill badges directly under hero:
+   - ⭐ Highly Rated on Google
+   - 🏠 500+ Installations in Lahore
+   - 🛡️ Trusted & Certified
+   - 🤝 Friend-First Consultation
 
-2. **`tailwind.config.ts`** — add `"solar-sky": "hsl(var(--solar-sky))"` so the new token is usable in classes. No other changes needed (existing tokens read from CSS vars).
+3. **Founder Section — "Meet the Founder"** (2-column, image left, story right)
+   - **Image**: placeholder slot for Awais's photo (`src/assets/founder-awais.jpg` — user will upload). Until uploaded, uses `IMG.founder`.
+   - **Heading**: "Muhammad Awais Javed — Founder & CEO"
+   - **Story copy** (emotional, research-backed origin):
+     > Muhammad Awais Javed didn't stumble into solar — he studied his way in. As a young entrepreneur watching Lahore's families struggle with rising bills and unreliable grids, he spent months in technical training, panel-factory research, and on-roof apprenticeships before ever quoting a single client.
+     >
+     > His belief is simple: every customer — whether their roof fits 3 panels or 300 — deserves the **maximum value their investment can return**. No upselling. No shortcuts. No client treated as "just a job."
+     >
+     > Today, Awais leads every consultation personally. He treats every client like a friend, and that's why Big Tech Solar gives **free, honest consultations to everyone — whether you hire us or not**. The proof is in our Google reviews.
 
-3. **No component code changes required.** Because every component already uses semantic tokens (`bg-solar-navy`, `text-solar-orange`, `bg-primary`, `bg-gradient-orange`, etc.), swapping the CSS variables automatically restyles the entire site — Navbar, Hero, buttons, lead form, footer, Residential Solar page, etc.
+4. **Values Strip** — 3 icon cards: *Honest Advice*, *Premium Hardware Only*, *Lifetime Support*.
 
-4. **Logo asset** — copy the uploaded logo into `src/assets/bigtech-logo.png` so the Navbar/Footer can use the real brand mark instead of a text wordmark. Wire it into:
-   - `src/components/site/Navbar.tsx` (replace text logo)
-   - `src/components/site/Footer.tsx` (replace text logo)
+5. **"Find Us" — Google Maps embed** (full-width section, navy background)
+   - Resolve the share link `https://share.google/7UalriXZN9oc8UAM6` to a permanent embed URL and use a standard Google Maps `<iframe>` (same pattern as Contact page's `CONTACT.mapsEmbed`).
+   - Alongside the map: address card + "Read all reviews on Google" CTA button linking to the Google Business Profile.
 
-### Visual outcome
+6. **Google Reviews Highlight** — Section titled "What Lahore Says About Us"
+   - 3 Google-styled review cards (Google "G" mark, 5 stars, reviewer name, snippet, "Posted on Google").
+   - Uses 3 representative testimonials reinforcing the "free consultation / friend-first" message.
+   - Below cards: aggregate badge (★ 4.9 · "Highly Rated on Google") + button "See all reviews on Google".
+   - **Note**: live API pull is out of scope for this step (would need a Google Places API key). These will be hand-curated cards styled to look native — easy to swap to live data later.
 
-- Buttons, CTAs, accents → warm sun orange with a golden glow on hover/focus.
-- Dark sections (hero overlay, CTA band, footer) → deeper, slightly cooler navy that matches the logo's panel cells.
-- Page background → subtle warm off-white (instead of pure cool gray) to harmonize with the sun.
-- Hero mesh gradient → reads as a true "sunrise over panels" rather than generic orange-on-navy.
+7. **CTASection** — "Ready for an honest solar consultation?" with "Talk to Awais" + WhatsApp buttons.
 
-### After approval
+---
 
-Once the palette is in place, I'll proceed with the previously-approved nav cleanup + Commercial/Industrial Solar page in the next step.
+### 2. Site-wide trust badges
 
-Approve to apply the rebrand.
+Create reusable component `src/components/site/TrustBadges.tsx` (small pill row, accepts `variant: "light" | "dark" | "compact"`).
+
+Inject it into:
+- **Footer** (`src/components/site/Footer.tsx`) — compact dark variant above the copyright row.
+- **CTASection** (`src/components/site/CTASection.tsx`) — light variant under subtitle.
+- **Homepage hero area** (`src/pages/Index.tsx`) — directly below hero stats.
+
+---
+
+### 3. Routing
+
+In `src/App.tsx`, replace the `<ComingSoon … />` route for `/about` with `<About />`.
+
+---
+
+### 4. Founder photo handling
+
+A placeholder image file path `src/assets/founder-awais.jpg` will be referenced in the page. Once you share Awais's photo in chat, I'll save it to that path and it will appear automatically — no code changes needed.
+
+---
+
+### 5. Google Maps link resolution
+
+The share link `https://share.google/7UalriXZN9oc8UAM6` is a Google short URL. I'll resolve it during implementation to extract the canonical Maps URL + embed URL + Place ID, and store them in `src/lib/contact.ts` as `CONTACT.googleBusinessUrl` and `CONTACT.googleEmbed` so they're reusable.
+
+---
+
+### Technical details
+
+- All copy uses semantic tokens (`text-solar-text`, `bg-solar-navy`, `text-solar-orange`) — no raw colors.
+- Reuses existing `PageHero`, `SectionHeader`, `CTASection`, `SiteLayout` components.
+- New components are small and focused: `TrustBadges`, `ReviewCard`, `FounderSection`.
+- SEO: page `<title>` "About Big Tech Solar — Founder Muhammad Awais Javed" (<60 chars), meta description under 160 chars, single H1.
+- Reveal animations on scroll using existing `reveal` utility.
+
+---
+
+### What I need from you to finish
+
+1. **Awais's photo** — drag it into chat and I'll wire it in.
+2. Confirm the **review snippets** I draft are OK, or paste 2–3 real ones you'd like featured verbatim.

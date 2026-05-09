@@ -12,6 +12,9 @@ export const CONTACT = {
   hours: "Mon–Sat: 9am–7pm  ·  Sun: By Appointment",
   mapsEmbed: "https://www.google.com/maps?q=96-M+LDA+Avenue+One+Raiwind+Road+Lahore&output=embed",
   mapsLink: "https://www.google.com/maps?q=96-M+LDA+Avenue+One+Raiwind+Road+Lahore",
+  googleBusinessUrl: "https://share.google/7UalriXZN9oc8UAM6",
+  googleRating: 4.9,
+  googleReviewCount: "120+",
 } as const;
 
 export const whatsappLink = (message?: string) => {

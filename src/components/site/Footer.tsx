@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { CONTACT, mailLink, telLink, whatsappLink } from "@/lib/contact";
+import { TrustBadges } from "./TrustBadges";
 
 const cols = [
   {
@@ -80,6 +81,10 @@ export function Footer() {
           <a href={CONTACT.mapsLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-solar-orange">
             <MapPin className="h-4 w-4 text-solar-orange" /> {CONTACT.address}
           </a>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-white/10">
+          <TrustBadges variant="compact" />
         </div>
 
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
