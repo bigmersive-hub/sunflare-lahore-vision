@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/contact";
 import { MessageCircle } from "lucide-react";
 import { QuoteDialog } from "./QuoteDialog";
+import { TrustBadges } from "./TrustBadges";
 
 interface CTASectionProps {
   title: string;
@@ -51,6 +52,9 @@ export function CTASection({ title, subtitle, variant = "navy" }: CTASectionProp
               <MessageCircle className="h-4 w-4 mr-2" /> Talk to an Expert
             </a>
           </Button>
+        </div>
+        <div className="mt-8">
+          <TrustBadges variant="compact" />
         </div>
       </div>
       <QuoteDialog open={open} onOpenChange={setOpen} />
