@@ -115,7 +115,7 @@ const PK_MODELS = [
     model: "Hi-MO X6 Explorer",
     watt: "580 W",
     cell: "Mono PERC HPBC",
-    efficiency: "22.3%",
+    efficiency: "84.8%",
     note: "Pakistan's #1 selling residential panel — proven, bankable, widest service network.",
   },
   {
@@ -123,7 +123,7 @@ const PK_MODELS = [
     model: "Tiger Neo N-type 78HL4-(V)",
     watt: "620 W",
     cell: "N-type TOPCon Bifacial",
-    efficiency: "22.7%",
+    efficiency: "87.4%",
     note: "The bestseller in commercial rooftops — high yield, low LID, 30-year linear warranty.",
   },
   {
@@ -131,7 +131,7 @@ const PK_MODELS = [
     model: "DeepBlue 4.0 Pro JAM72D40",
     watt: "595 W",
     cell: "N-type Bifacial Double Glass",
-    efficiency: "23.0%",
+    efficiency: "87.4%",
     note: "Trusted by Pakistani EPCs for utility-scale projects — excellent low-light performance.",
   },
   {
@@ -139,7 +139,7 @@ const PK_MODELS = [
     model: "TOPHiKu6 CS6.1-66TB",
     watt: "615 W",
     cell: "N-type TOPCon",
-    efficiency: "22.8%",
+    efficiency: "87.4%",
     note: "Tier-1 N-type module favoured for industrial sheds and ground-mount in Punjab.",
   },
   {
@@ -147,7 +147,7 @@ const PK_MODELS = [
     model: "Neostar 2P 72-Cell ABC",
     watt: "625 W",
     cell: "All-Back-Contact (ABC)",
-    efficiency: "24.2%",
+    efficiency: "88.85%",
     note: "Highest-efficiency module sold in Pakistan today — pure-black aesthetics, premium homes.",
   },
   {
@@ -155,7 +155,7 @@ const PK_MODELS = [
     model: "Hyper-ion RSM132-8-700BHDG",
     watt: "595 W",
     cell: "Heterojunction (HJT) Bifacial",
-    efficiency: "22.9%",
+    efficiency: "88%",
     note: "HJT technology with the lowest temperature coefficient — ideal for hot Sindh/Punjab summers.",
   },
   {
@@ -163,7 +163,7 @@ const PK_MODELS = [
     model: "Vertex N TSM-NEG21C.20",
     watt: "605 W",
     cell: "N-type i-TOPCon",
-    efficiency: "23.2%",
+    efficiency: "87.4%",
     note: "Premium bifacial gaining fast traction in Pakistan's commercial rooftop segment.",
   },
   {
@@ -171,7 +171,7 @@ const PK_MODELS = [
     model: "ASTRO N7 CHSM72N(BG)-590",
     watt: "590 W",
     cell: "N-type TOPCon Bifacial",
-    efficiency: "22.85%",
+    efficiency: "87.4%",
     note: "Tier-1 module from Chint Group — reliable, well-priced workhorse for SME installations.",
   },
 ];
