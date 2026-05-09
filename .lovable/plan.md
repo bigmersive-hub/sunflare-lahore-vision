@@ -1,87 +1,43 @@
-## About Us page — Big Tech Solar
+## No-API-key Google reviews — hybrid approach
 
-Build a full About page at `/about` centered on founder **Muhammad Awais Javed**, with embedded Google Maps, Google-style review highlights, and trust badges deployed site-wide.
+Skip the Google Cloud setup entirely. Combine three things that all work without any key:
 
----
+### 1. Keep the embedded Google Map (already live)
+The iframe on the About page already works — no key needed.
 
-### 1. New page: `src/pages/About.tsx`
+### 2. Keep the "Read Reviews on Google" CTAs (already live)
+Buttons link to your real Google Business Profile. Visitors who click see your live, always-current Google reviews on Google's own page.
 
-**Sections (top to bottom):**
+### 3. Replace the placeholder review cards with your real ones
 
-1. **PageHero** — Eyebrow "Our Story", title "Powered by Purpose, Built on Trust", subtitle introducing Big Tech Solar as Lahore's most client-first solar company. Background uses existing `IMG.heroTeam` (will swap to founder photo once provided).
+You paste 3–5 of your best real Google reviews into chat in this format:
+```
+Hassan R. | 2 weeks ago | 5 | "Awais bhai gave us a free consultation..."
+Sana A.   | 1 month ago | 5 | "Best decision we made..."
+Bilal K.  | 3 months ago | 5 | "Got 4 quotes. Big Tech Solar..."
+```
 
-2. **Trust Badges Strip** — Horizontal row of 4 pill badges directly under hero:
-   - ⭐ Highly Rated on Google
-   - 🏠 500+ Installations in Lahore
-   - 🛡️ Trusted & Certified
-   - 🤝 Friend-First Consultation
+Plus your current numbers from Google:
+- Average rating (e.g. **4.9**)
+- Total review count (e.g. **87**)
 
-3. **Founder Section — "Meet the Founder"** (2-column, image left, story right)
-   - **Image**: placeholder slot for Awais's photo (`src/assets/founder-awais.jpg` — user will upload). Until uploaded, uses `IMG.founder`.
-   - **Heading**: "Muhammad Awais Javed — Founder & CEO"
-   - **Story copy** (emotional, research-backed origin):
-     > Muhammad Awais Javed didn't stumble into solar — he studied his way in. As a young entrepreneur watching Lahore's families struggle with rising bills and unreliable grids, he spent months in technical training, panel-factory research, and on-roof apprenticeships before ever quoting a single client.
-     >
-     > His belief is simple: every customer — whether their roof fits 3 panels or 300 — deserves the **maximum value their investment can return**. No upselling. No shortcuts. No client treated as "just a job."
-     >
-     > Today, Awais leads every consultation personally. He treats every client like a friend, and that's why Big Tech Solar gives **free, honest consultations to everyone — whether you hire us or not**. The proof is in our Google reviews.
+I will then:
 
-4. **Values Strip** — 3 icon cards: *Honest Advice*, *Premium Hardware Only*, *Lifetime Support*.
+1. Update `src/pages/About.tsx` — replace the 3 placeholder reviewers in the `REVIEWS` array with your real names, dates, and verbatim review text.
+2. Update `src/lib/contact.ts` — set `googleRating` and `googleReviewCount` to your actual numbers.
+3. Each card keeps the Google "G" logo, 5-star bar, reviewer initial avatar, and "Posted on Google" footer — so they look authentically pulled from Google.
+4. The "See All Reviews on Google" button below the cards already links to your Business Profile, so anyone wanting more can jump to the live source in one click.
 
-5. **"Find Us" — Google Maps embed** (full-width section, navy background)
-   - Resolve the share link `https://share.google/7UalriXZN9oc8UAM6` to a permanent embed URL and use a standard Google Maps `<iframe>` (same pattern as Contact page's `CONTACT.mapsEmbed`).
-   - Alongside the map: address card + "Read all reviews on Google" CTA button linking to the Google Business Profile.
+### What you give up vs the API approach
+- Reviews don't auto-refresh — when a great new one comes in, you ping me and I swap it in (30 seconds of work).
+- The displayed rating/count is a snapshot — update it once a quarter.
 
-6. **Google Reviews Highlight** — Section titled "What Lahore Says About Us"
-   - 3 Google-styled review cards (Google "G" mark, 5 stars, reviewer name, snippet, "Posted on Google").
-   - Uses 3 representative testimonials reinforcing the "free consultation / friend-first" message.
-   - Below cards: aggregate badge (★ 4.9 · "Highly Rated on Google") + button "See all reviews on Google".
-   - **Note**: live API pull is out of scope for this step (would need a Google Places API key). These will be hand-curated cards styled to look native — easy to swap to live data later.
-
-7. **CTASection** — "Ready for an honest solar consultation?" with "Talk to Awais" + WhatsApp buttons.
+### What you gain
+- Zero Google Cloud setup, zero billing card, zero API key management.
+- 100% real, verifiable reviews (visitors can cross-check on Google).
+- Faster page load (no backend fetch on every visit).
 
 ---
 
-### 2. Site-wide trust badges
-
-Create reusable component `src/components/site/TrustBadges.tsx` (small pill row, accepts `variant: "light" | "dark" | "compact"`).
-
-Inject it into:
-- **Footer** (`src/components/site/Footer.tsx`) — compact dark variant above the copyright row.
-- **CTASection** (`src/components/site/CTASection.tsx`) — light variant under subtitle.
-- **Homepage hero area** (`src/pages/Index.tsx`) — directly below hero stats.
-
----
-
-### 3. Routing
-
-In `src/App.tsx`, replace the `<ComingSoon … />` route for `/about` with `<About />`.
-
----
-
-### 4. Founder photo handling
-
-A placeholder image file path `src/assets/founder-awais.jpg` will be referenced in the page. Once you share Awais's photo in chat, I'll save it to that path and it will appear automatically — no code changes needed.
-
----
-
-### 5. Google Maps link resolution
-
-The share link `https://share.google/7UalriXZN9oc8UAM6` is a Google short URL. I'll resolve it during implementation to extract the canonical Maps URL + embed URL + Place ID, and store them in `src/lib/contact.ts` as `CONTACT.googleBusinessUrl` and `CONTACT.googleEmbed` so they're reusable.
-
----
-
-### Technical details
-
-- All copy uses semantic tokens (`text-solar-text`, `bg-solar-navy`, `text-solar-orange`) — no raw colors.
-- Reuses existing `PageHero`, `SectionHeader`, `CTASection`, `SiteLayout` components.
-- New components are small and focused: `TrustBadges`, `ReviewCard`, `FounderSection`.
-- SEO: page `<title>` "About Big Tech Solar — Founder Muhammad Awais Javed" (<60 chars), meta description under 160 chars, single H1.
-- Reveal animations on scroll using existing `reveal` utility.
-
----
-
-### What I need from you to finish
-
-1. **Awais's photo** — drag it into chat and I'll wire it in.
-2. Confirm the **review snippets** I draft are OK, or paste 2–3 real ones you'd like featured verbatim.
+### Next step
+Paste the reviews + your current rating and review count in chat, and I'll publish them in one edit.
