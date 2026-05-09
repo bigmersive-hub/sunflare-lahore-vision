@@ -12,6 +12,7 @@ import CommercialSolar from "./pages/CommercialSolar.tsx";
 import SolarPanels from "./pages/SolarPanels.tsx";
 import BatteryStorage from "./pages/BatteryStorage.tsx";
 import About from "./pages/About.tsx";
+import WhyBigTechSolar from "./pages/WhyBigTechSolar.tsx";
 import { IMG } from "@/lib/images";
 
 const queryClient = new QueryClient();
@@ -31,8 +32,7 @@ const App = () => (
           <Route path="/solar-panels" element={<SolarPanels />} />
           <Route path="/battery-storage" element={<BatteryStorage />} />
           <Route path="/about" element={<About />} />
-          <Route path="/about/history" element={<ComingSoon title="Our Journey" eyebrow="History" subtitle="From a single installation to Lahore's premier solar brand." image={IMG.heroJourney} />} />
-          <Route path="/about/why-big-tech-solar" element={<ComingSoon title="Why Big Tech Solar" eyebrow="What Sets Us Apart" subtitle="Premium products, certified installs, lifetime support." image={IMG.heroPremium} />} />
+          <Route path="/about/why-big-tech-solar" element={<WhyBigTechSolar />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/talk-to-expert" element={<ComingSoon title="Talk to a Solar Expert" eyebrow="Free Consultation" subtitle="Personalized advice from Lahore-based solar specialists — no obligation." image={IMG.heroConsultant} />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
