@@ -1,28 +1,26 @@
-## Fix the "Calculate My Savings" form layout on mobile/tablet
+## Add the Google Reviews section to the Homepage
 
-### What's wrong
-The homepage savings form is the `calculator` variant of `LeadForm` (`src/components/site/LeadForm.tsx`, lines 167-203). It uses:
+Reuse the exact same Google Reviews block currently on the About page (`src/pages/About.tsx`, lines 199–232) on the Homepage, so both pages render an identical section.
 
-```
-<div class="flex flex-col sm:flex-row gap-2">
-  [Bill input]
-  [Phone input]
-  [Calculate My Savings button]
-</div>
-```
+### Implementation
 
-The `sm:flex-row` breakpoint kicks in at **640px**. Your current preview is **735px wide** (tablet/large phone), so the layout flips into a single row — but three controls don't fit comfortably, the button gets squeezed against the right edge and looks misaligned/clipped. It only looks correct on very small phones (<640px) and on full desktop.
-
-### The fix
-In `src/components/site/LeadForm.tsx`, calculator variant only:
-
-1. Change the row container from `flex-col sm:flex-row` to `flex-col lg:flex-row` so the inputs+button only sit inline on true desktop (≥1024px). On phones and tablets they stack cleanly.
-2. Make the submit button full-width when stacked, auto-width when inline: add `w-full lg:w-auto` to the Calculate My Savings button.
-3. Keep the inputs at `flex-1` width so they fill the row on desktop.
+1. **Create `src/components/site/GoogleReviews.tsx**` — a new reusable component that contains:
+  - The `REVIEWS` array currently defined inline in `About.tsx` (lines 19+) — move it here so both pages share the same data.
+  - The full markup of the existing "Google Reviews" `<section>` from `About.tsx` (eyebrow, headline, rating pill, 3-card grid using `<ReviewCard />`, and the "See All Reviews on Google" button).
+  - No prop changes — it renders identically wherever it's used.
+2. **Update `src/pages/About.tsx**`:
+  - Remove the local `REVIEWS` array and the inline Google Reviews `<section>`.
+  - Import and render `<GoogleReviews />` in the same spot.
+  - Keep the rest of the page untouched.
+3. **Update `src/pages/Index.tsx**`:
+  - Import `<GoogleReviews />`.
+  - Render it on the homepage just before `<Testimonials />` (line 128) so the social-proof flow is: Google Reviews → CTA.
 
 ### Out of scope
-- The `full` variant (used on contact pages) already stacks correctly on mobile (`flex-col sm:flex-row` for two equal-width buttons), no change needed.
-- No copy, color, or business-logic changes.
+
+- No changes to `ReviewCard`, `Testimonials`, copy, contact data, or styling.
+- No changes to other pages.
 
 ### Verification
-After the edit I'll re-check the homepage at 735px (current viewport) and at 390px (phone) via the preview to confirm the button sits cleanly under the inputs.
+
+After the edit I'll spot-check the homepage at the current 390px viewport to confirm the section renders cleanly (rating pill, 3 stacked review cards, button).

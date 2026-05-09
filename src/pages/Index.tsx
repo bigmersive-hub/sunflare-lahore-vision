@@ -6,6 +6,7 @@ import { Hero } from "@/components/site/Hero";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { StatsBar } from "@/components/site/StatsBar";
 import { Testimonials } from "@/components/site/Testimonials";
+import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { CTASection } from "@/components/site/CTASection";
 import { LeadForm } from "@/components/site/LeadForm";
 import { QuoteDialog } from "@/components/site/QuoteDialog";
@@ -124,6 +125,8 @@ const Index = () => {
           { value: 98, suffix: "%", label: "Customer Satisfaction" },
         ]}
       />
+
+      <GoogleReviews />
 
       <Testimonials />
 
