@@ -182,13 +182,6 @@ export function LeadForm({
             className={cn("h-12 lg:flex-1", inputCls)}
             inputMode="tel"
           />
-          <Button
-            type="submit"
-            disabled={submitting}
-            className="h-12 w-full lg:w-auto px-6 bg-solar-orange hover:bg-solar-orange/90 text-white font-semibold rounded-md shadow-glow whitespace-nowrap"
-          >
-            {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Calculate My Savings"}
-          </Button>
         </div>
         <Input
           value={form.name}
@@ -196,6 +189,13 @@ export function LeadForm({
           placeholder="Your name"
           className={cn("h-11", inputCls)}
         />
+        <Button
+          type="submit"
+          disabled={submitting}
+          className="h-12 w-full px-6 bg-solar-orange hover:bg-solar-orange/90 text-white font-semibold rounded-md shadow-glow whitespace-nowrap"
+        >
+          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Calculate My Savings"}
+        </Button>
         <p className={cn("text-xs", onDark ? "text-white/70" : "text-solar-text-muted")}>
           Our experts will calculate your exact savings and ROI in PKR.
         </p>
