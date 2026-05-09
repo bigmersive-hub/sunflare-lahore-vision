@@ -33,6 +33,7 @@ const App = () => (
           <Route path="/battery-storage" element={<BatteryStorage />} />
           <Route path="/about" element={<About />} />
           <Route path="/about/why-big-tech-solar" element={<WhyBigTechSolar />} />
+          <Route path="/why-big-tech-solar" element={<WhyBigTechSolar />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/talk-to-expert" element={<ComingSoon title="Talk to a Solar Expert" eyebrow="Free Consultation" subtitle="Personalized advice from Lahore-based solar specialists — no obligation." image={IMG.heroConsultant} />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
