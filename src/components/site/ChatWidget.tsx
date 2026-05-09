@@ -279,7 +279,7 @@ export function ChatWidget() {
               aria-label="Close chat"
               className="h-8 w-8 rounded-full hover:bg-white/10 flex items-center justify-center"
             >
-              <X className="h-4 w-4" />
+              <X className="text-slate-50 h-[20px] w-[20px]" />
             </button>
           </div>
 
