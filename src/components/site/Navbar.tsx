@@ -14,7 +14,7 @@ type NavGroup = {
 
 const NAV: NavGroup[] = [
   {
-    label: "Residential Solar",
+    label: "Solar Industries",
     to: "/residential-solar",
   },
   {

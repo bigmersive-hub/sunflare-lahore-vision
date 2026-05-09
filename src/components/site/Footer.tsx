@@ -5,9 +5,9 @@ import { CONTACT, mailLink, telLink, whatsappLink } from "@/lib/contact";
 
 const cols = [
   {
-    title: "Residential Solar",
+    title: "Solar Industries",
     links: [
-      { label: "How Solar Works", to: "/how-solar-works" },
+      { label: "\u200B", to: "" },
       { label: "Installation Process", to: "/installation-process" },
       { label: "Residential Systems", to: "/residential-solar" },
     ],
@@ -55,7 +55,7 @@ export function Footer() {
 
           {cols.map((col) => (
             <div key={col.title}>
-              <h4 className="label-caps text-solar-orange mb-4">{col.title}</h4>
+              <h4 className="label-caps text-solar-orange mb-4 text-slate-50">{col.title}</h4>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.to}>
