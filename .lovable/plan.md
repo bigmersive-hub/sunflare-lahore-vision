@@ -1,60 +1,77 @@
-## Big Tech Solar AI Assistant — Chat + Voice Widget
+## Comprehensive Knowledge Base for the Big Tech Solar Chatbot
 
-A floating chat bubble (bottom-right, paired with the existing WhatsApp FAB) on every page. Users can type or speak, and the assistant replies in text and reads it aloud. It answers solar questions and Big Tech Solar–specific questions (services, pricing approach, contact, founder, reviews, locations).
+Build a single, structured knowledge base extracted from the existing website content, then wire it into the chat-assistant edge function so the AI answers from a rich, accurate source.
 
-### What the user gets
+### What gets covered
 
-- **Floating chat bubble** on all pages, positioned above the WhatsApp button so both stay visible.
-- **Open panel** with a clean conversation UI matching the existing solar/orange brand (rounded, soft shadows, mobile-friendly full-screen on phones).
-- **Voice mode**: tap the mic to speak (browser speech-to-text), assistant replies are spoken aloud (browser text-to-speech). A speaker toggle mutes voice output if the user prefers text only.
-- **Text mode**: regular typing + send.
-- **Suggested starter questions** (e.g. "How much does a 10kW system cost?", "Do you offer net metering?", "Where is your office?").
-- **Streaming responses** so answers appear word-by-word.
-- **"Talk to a human"** quick action that links to WhatsApp / phone if the assistant can't help.
+**1. Company**
+- Identity, mission ("Lahore's premier solar installation & battery storage company. Powering a brighter future, one rooftop at a time.")
+- Founder (Awais), team approach, location in Lahore
+- What sets Big Tech Solar apart (from Why Big Tech Solar page: six reasons, comparison vs other vendors, process)
+- Stats / by the numbers (from WhyBigTechSolar)
+- Google rating: 5.0 / 21+ reviews; sample testimonials
 
-### Knowledge the assistant uses
+**2. Services & Products** (from each page)
+- **Residential Solar** — system sizes, on-grid/hybrid/off-grid, who it's for, "Why Now" reasoning, FAQ
+- **Commercial & Industrial Solar** — free energy audit, scope, FAQ
+- **Solar Panels** — Tier-1 brands listed on the SolarPanels page (Jinko, Longi, JA, Canadian, etc.), why panel quality matters, panel-level details
+- **Battery Storage** — chemistries, brands listed (Pylontech, Dyness, etc.), why a battery now, FAQ
+- **Net metering** — process and support
+- **Process** — survey → design → quote → install → net metering → handover (from Why Big Tech Solar / Installation Process)
 
-A system prompt baked into the backend with:
-- Big Tech Solar identity, founder, location (Lahore), contact info, hours — pulled from `src/lib/contact.ts`.
-- Services overview (Residential, Commercial, Solar Panels, Battery Storage) summarized from existing pages.
-- Pricing posture, process, warranty, after-sales — from About / Why Big Tech Solar pages.
-- General solar Q&A (net metering in Pakistan, panel types, battery sizing, ROI basics, maintenance).
-- Guardrails: stay on solar/Big Tech Solar topics, don't invent prices, refer to WhatsApp/phone for quotes.
+**3. Solar industry in Pakistan**
+- Why solar now: rising tariffs, load shedding, weak rupee
+- Net metering policy (NEPRA framework, WAPDA/LESCO/IESCO/MEPCO/GEPCO etc.)
+- Typical payback (3–5 years at current tariffs), 25-year panel warranties
+- Environmental benefits (CO₂ offset)
+- Common challenges: roof space, shading, inverter quality, fly-by-night vendors, after-sales gaps — and how Big Tech Solar addresses each
+- Hybrid vs on-grid vs off-grid trade-offs
+- Battery sizing fundamentals (LiFePO4 vs lead-acid)
 
-### Defaults chosen for you
+**4. Contact & how to reach us**
+- Address: 96-M LDA Avenue One, Raiwind Road, Lahore, Pakistan
+- Phone / WhatsApp: +92 328 4415567
+- Email: info@bigtechsolar.pk
+- Hours: Mon–Sat 9am–7pm, Sun by appointment
+- Google Business / Maps links
+- WhatsApp deep links for quotes and "talk to a human"
+- Note: the current site does not list Facebook / Instagram / LinkedIn URLs — see open question below
 
-- **Voice**: browser-native (Web Speech API) — works immediately, no extra accounts or costs. Can be upgraded to ElevenLabs later for premium voice quality if you want.
-- **AI model**: Lovable AI (Gemini) — free included usage, no API key setup.
-- **Placement**: floating button on every page.
+**5. Conversation guardrails**
+- Stay on solar / Big Tech Solar topics; politely redirect off-topic questions
+- Never invent specific PKR prices — give public ranges and direct to a free site survey
+- For quotes, complaints, or site-specific specs, push to WhatsApp / Talk to Expert
+- Reply in user's language (English or Urdu / Roman Urdu)
+- Never claim to be human
 
-### Technical details
+### Implementation
 
-**Backend** (Lovable Cloud edge function `chat-assistant`):
-- Receives `{ messages: [{role, content}] }`.
-- Calls Lovable AI Gateway (`google/gemini-3-flash-preview`) with streaming SSE.
-- System prompt contains the Big Tech Solar knowledge base + guardrails.
-- Handles 429 (rate limit) and 402 (credits) with friendly errors.
-- Public function (no auth required) so any visitor can use it.
+**New file**: `src/lib/knowledge-base.ts`
+- Exports `BIG_TECH_SOLAR_KNOWLEDGE` (a long, well-structured Markdown string organized into the sections above)
+- Exports a typed `FAQ` array combining FAQs scraped from Residential, Commercial, Solar Panels, Battery Storage, and Talk to Expert pages
+- Exports `CONTACT_INFO` re-exported from `src/lib/contact.ts` for convenience
+- Single source of truth for both the chatbot and any future embed
 
-**Frontend**:
-- New `src/components/site/ChatWidget.tsx` — floating button + slide-up panel.
-- Uses `react-markdown` (already common) to render replies.
-- Streams tokens via `fetch` + SSE parser (line-by-line, per Lovable AI guidelines).
-- Voice in: `window.SpeechRecognition` / `webkitSpeechRecognition` with mic permission prompt; graceful fallback if unsupported (hide mic button).
-- Voice out: `window.speechSynthesis.speak(...)` triggered when assistant finishes; toggle to disable.
-- Mounted in `src/components/site/SiteLayout.tsx` next to `<WhatsAppFAB />`.
-- Conversation kept in component state only (not persisted) — no DB needed.
+**Edge function**: `supabase/functions/chat-assistant/index.ts`
+- Replace the inline system prompt with: short instructions + the full `BIG_TECH_SOLAR_KNOWLEDGE` string + the FAQ section
+- Keep streaming, error handling, and CORS unchanged
+- Bump model context (Gemini 3 Flash easily handles ~10–20k tokens)
 
-**Files added/changed**:
-- `supabase/functions/chat-assistant/index.ts` (new)
-- `src/components/site/ChatWidget.tsx` (new)
-- `src/components/site/SiteLayout.tsx` (add `<ChatWidget />`)
-- `src/components/site/WhatsAppFAB.tsx` (minor: shift position so both FABs stack cleanly)
+**Chat widget**: `src/components/site/ChatWidget.tsx`
+- No structural change. Optionally refresh starter questions to reflect the richer KB (e.g. "Do you handle net metering paperwork?", "Which panel brands do you use?", "What's the payback period in Lahore?", "Do you serve commercial buildings?")
 
-### Future upgrade path (not in this build)
+**Embed-friendly note**: Since the assistant logic lives entirely in an edge function, the same `chat-assistant` endpoint can later power an embeddable script tag for use on other sites — no additional work needed for the KB itself.
 
-- Swap browser TTS for ElevenLabs voice (more natural) — needs an ElevenLabs connection.
-- Real-time voice-to-voice via ElevenLabs Conversational Agent — needs an ElevenLabs agent ID.
-- Persist conversations to Lovable Cloud for lead capture.
+### Files added / changed
+- `src/lib/knowledge-base.ts` (new)
+- `supabase/functions/chat-assistant/index.ts` (use the KB)
+- `src/components/site/ChatWidget.tsx` (refresh starter prompts — optional)
 
-Approve this plan and I'll build it.
+### One open question before I build
+
+The site doesn't currently list social media URLs. I can either:
+- (a) Omit social links from the KB (chatbot will say "we're best reached via WhatsApp / phone / email")
+- (b) Use placeholders you fill in later
+- (c) You give me the Facebook / Instagram / LinkedIn / TikTok URLs to bake in
+
+I'll default to **(a)** unless you tell me otherwise — say the word and I'll start building.
