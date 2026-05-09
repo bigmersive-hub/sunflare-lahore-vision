@@ -76,7 +76,7 @@ export function Hero({
       <div className="relative container-bts h-full flex items-end pb-16 md:pb-24 pt-32 md:pt-40">
         <div className="max-w-3xl">
           {data[idx].eyebrow && (
-            <p className="label-caps text-solar-orange mb-4 reveal in-view">{data[idx].eyebrow}</p>
+            <p className="label-caps text-solar-orange mb-4 reveal in-view text-slate-50">{data[idx].eyebrow}</p>
           )}
           <h1 className="font-display text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance">
             {data[idx].title}
