@@ -9,6 +9,7 @@ import Contact from "./pages/Contact.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
 import ResidentialSolar from "./pages/ResidentialSolar.tsx";
 import CommercialSolar from "./pages/CommercialSolar.tsx";
+import SolarPanels from "./pages/SolarPanels.tsx";
 import { IMG } from "@/lib/images";
 
 const queryClient = new QueryClient();
@@ -25,7 +26,7 @@ const App = () => (
           <Route path="/commercial-industrial-solar" element={<CommercialSolar />} />
           <Route path="/how-solar-works" element={<ComingSoon title="How Solar Works" eyebrow="The Science, Simplified" subtitle="From sunlight to your AC, in 5 simple steps." image={IMG.heroSun} />} />
           <Route path="/installation-process" element={<ComingSoon title="Installation Process" eyebrow="What to Expect" subtitle="From first call to system go-live, in 7 clear steps." image={IMG.heroInstall} />} />
-          <Route path="/solar-panels" element={<ComingSoon title="Better Solar Panels" eyebrow="Premium Hardware" subtitle="Tier-1 Mono PERC panels engineered for Lahore's climate." image={IMG.heroPanelsClose} />} />
+          <Route path="/solar-panels" element={<SolarPanels />} />
           <Route path="/battery-storage" element={<ComingSoon title="Solar Battery Storage" eyebrow="Beat Load Shedding" subtitle="LiFePO4 lithium batteries — silent, safe, 10-year warranty." image={IMG.heroBatteryRoom} />} />
           <Route path="/about" element={<ComingSoon title="About Big Tech Solar" eyebrow="Our Story" subtitle="Lahore's most trusted solar company, committed to reliable and sustainable energy." image={IMG.heroTeam} />} />
           <Route path="/about/history" element={<ComingSoon title="Our Journey" eyebrow="History" subtitle="From a single installation to Lahore's premier solar brand." image={IMG.heroJourney} />} />
