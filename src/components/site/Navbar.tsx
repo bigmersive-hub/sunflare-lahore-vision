@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-new.png";
 import { QuoteDialog } from "./QuoteDialog";
 
 type NavGroup = {
@@ -73,7 +73,7 @@ export function Navbar() {
       >
         <div className="container-bts flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-3 group" aria-label="Big Tech Solar — Home">
-            <span className="bg-white rounded-full p-1.5 md:p-2 shadow-md transition-transform group-hover:scale-105">
+            <span className="bg-slate-50 rounded-2xl p-1.5 md:p-2 shadow-md transition-transform group-hover:scale-105">
               <img src={logo} alt="Big Tech Solar" className="h-10 md:h-12 w-auto" />
             </span>
             <span className="hidden lg:block font-display text-white text-lg leading-tight">
