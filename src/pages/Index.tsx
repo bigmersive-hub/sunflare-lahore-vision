@@ -5,7 +5,6 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { StatsBar } from "@/components/site/StatsBar";
-import { Testimonials } from "@/components/site/Testimonials";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { CTASection } from "@/components/site/CTASection";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -127,8 +126,6 @@ const Index = () => {
       />
 
       <GoogleReviews />
-
-      <Testimonials />
 
       <CTASection
         title="Ready to Make the Switch?"
