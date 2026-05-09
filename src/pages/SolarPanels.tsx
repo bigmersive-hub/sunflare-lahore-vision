@@ -361,6 +361,57 @@ export default function SolarPanels() {
         </div>
       </section>
 
+      {/* Featured Pakistan Models */}
+      <section className="section-pad bg-solar-gray">
+        <div className="container-bts">
+          <SectionHeader
+            eyebrow="Models We Install in Pakistan"
+            title="The Modules Powering Pakistani Roofs in 2025"
+            subtitle="The exact viral models from each Tier-1 brand — the ones our engineers spec, source and stand behind."
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-2">
+            {PK_MODELS.map((m) => (
+              <div
+                key={m.model}
+                className="reveal rounded-2xl bg-white p-6 md:p-7 shadow-card hover:shadow-elegant transition-shadow border border-border"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="label-caps text-solar-orange">{m.brand}</p>
+                    <h3 className="mt-1 font-display text-xl md:text-2xl leading-tight">
+                      {m.model}
+                    </h3>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-solar-navy text-white text-xs font-bold px-3 py-1.5">
+                    {m.watt}
+                  </span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div className="rounded-lg bg-solar-gray px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-solar-text-muted font-bold">
+                      Cell Type
+                    </div>
+                    <div className="font-semibold text-solar-text">{m.cell}</div>
+                  </div>
+                  <div className="rounded-lg bg-solar-gray px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-solar-text-muted font-bold">
+                      Efficiency
+                    </div>
+                    <div className="font-semibold text-solar-orange">{m.efficiency}</div>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm text-solar-text-muted leading-relaxed">
+                  {m.note}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-center text-sm text-solar-text-muted">
+            Prices and stock change weekly — <Link to="/contact" className="text-solar-orange font-semibold hover:underline">request a live quote</Link> for the exact model that fits your project.
+          </p>
+        </div>
+      </section>
+
       {/* Resilience */}
       <section className="section-pad bg-solar-navy text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-mesh opacity-50 animate-mesh-drift" />
