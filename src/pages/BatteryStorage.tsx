@@ -28,6 +28,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { IMG } from "@/lib/images";
+import batteryHero from "@/assets/battery-hero.jpg";
+import battery5kwh from "@/assets/battery-residential-5kwh.jpg";
+import battery10kwh from "@/assets/battery-residential-10kwh.jpg";
+import battery20kwh from "@/assets/battery-residential-20kwh.jpg";
+import batterySme from "@/assets/battery-commercial-sme.jpg";
+import batteryIndustrial from "@/assets/battery-commercial-industrial.jpg";
+import batteryUtility from "@/assets/battery-commercial-utility.jpg";
 
 const FEATURES = [
   {
@@ -154,7 +161,7 @@ const RESIDENTIAL_TIERS = [
       "Pairs with 3–5 kW hybrid inverter",
       "Ideal for 1–2 bedroom apartments",
     ],
-    image: IMG.battery,
+    image: battery5kwh,
   },
   {
     badge: "Most Popular",
@@ -166,7 +173,7 @@ const RESIDENTIAL_TIERS = [
       "Pairs with 5–8 kW hybrid inverter",
       "Sweet spot for 5–10 marla homes",
     ],
-    image: IMG.heroBatteryRoom,
+    image: battery10kwh,
     highlighted: true,
   },
   {
@@ -179,7 +186,7 @@ const RESIDENTIAL_TIERS = [
       "Pairs with 10–15 kW hybrid inverter",
       "Optional generator-free off-grid mode",
     ],
-    image: IMG.cardBattery,
+    image: battery20kwh,
   },
 ];
 
@@ -195,7 +202,7 @@ const COMMERCIAL_TIERS = [
       "Reduces diesel-genset runtime by 90%+",
       "ROI improves with peak-shaving on TOU tariffs",
     ],
-    image: IMG.cardCommercial,
+    image: batterySme,
   },
   {
     badge: "Industrial",
@@ -207,7 +214,7 @@ const COMMERCIAL_TIERS = [
       "3-phase integration with industrial hybrid inverters",
       "SCADA monitoring, remote alarms",
     ],
-    image: IMG.heroOffice,
+    image: batteryIndustrial,
     highlighted: true,
   },
   {
@@ -220,7 +227,7 @@ const COMMERCIAL_TIERS = [
       "PPA / wheeling-friendly designs",
       "20-year O&M contract included",
     ],
-    image: IMG.heroRooftop,
+    image: batteryUtility,
   },
 ];
 
@@ -298,7 +305,7 @@ export default function BatteryStorage() {
         eyebrow="Beat Load Shedding"
         title="Silent Backup. No Fumes. No Generator."
         subtitle="Premium LiFePO4 lithium battery systems for Lahore homes and industry — Tier-1 brands, 10-year warranty, indoor-safe."
-        image={IMG.heroBatteryRoom}
+        image={batteryHero}
       />
 
       {/* Brand carousel — Trusted Brands */}
@@ -364,7 +371,7 @@ export default function BatteryStorage() {
           </div>
           <div className="reveal rounded-2xl overflow-hidden shadow-elegant aspect-[4/3]">
             <img
-              src={IMG.heroBatteryRoom}
+              src={batteryHero}
               alt="Wall-mounted LiFePO4 lithium battery installed indoors next to a hybrid solar inverter in a Lahore home"
               loading="lazy"
               className="h-full w-full object-cover"
