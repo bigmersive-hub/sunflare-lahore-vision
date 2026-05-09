@@ -13,8 +13,8 @@ export const CONTACT = {
   mapsEmbed: "https://www.google.com/maps?q=96-M+LDA+Avenue+One+Raiwind+Road+Lahore&output=embed",
   mapsLink: "https://www.google.com/maps?q=96-M+LDA+Avenue+One+Raiwind+Road+Lahore",
   googleBusinessUrl: "https://share.google/7UalriXZN9oc8UAM6",
-  googleRating: 4.9,
-  googleReviewCount: "120+",
+  googleRating: 5.0,
+  googleReviewCount: "21",
 } as const;
 
 export const whatsappLink = (message?: string) => {

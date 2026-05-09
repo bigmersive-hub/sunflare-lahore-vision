@@ -18,25 +18,46 @@ const VALUES = [
 
 const REVIEWS = [
   {
-    name: "Hassan R.",
-    initial: "H",
-    date: "2 weeks ago",
-    text: "Awais bhai gave us a free consultation and didn't push anything. He told us exactly what we needed — even said we could go smaller. We hired them anyway. System has been flawless for 8 months.",
+    name: "Muhammad Amjad",
+    initial: "M",
+    date: "a month ago",
+    text: "I had a great experience with Big Tech Solar Energy. Everything was installed exactly as committed. The installation was completed on time, and the material used was the same as agreed upon. I obtained quotations from three other vendors, and their rates were almost 15% higher than Big Tech Solar. I am very satisfied with both the installation and the after-installation services.",
     color: "#1A73E8",
   },
   {
-    name: "Sana A.",
-    initial: "S",
-    date: "1 month ago",
-    text: "Best decision. From quote to handover everything was transparent. Battery has saved us through every load shedding hour this summer. Highly recommended for anyone in Lahore.",
+    name: "Farrukh Khurshed",
+    initial: "F",
+    date: "3 months ago",
+    text: "Highly recommended. Customer support is on next level and Awais is a very nice person to deal and discuss your solar project.",
     color: "#E8710A",
   },
   {
-    name: "Bilal K.",
-    initial: "B",
+    name: "Muhammad Adnan",
+    initial: "M",
     date: "3 months ago",
-    text: "Got 4 quotes. Big Tech Solar wasn't the cheapest but Awais explained every component and warranty. They treat you like a friend, not a sale. Net metering done in 2 weeks.",
+    text: "I recently had my solar system installed by Big Tech Solar Company, and I am truly impressed with their work. Their team was highly professional, punctual, and very cooperative throughout the entire process. The installation was done neatly and efficiently, and they guided me properly at every step. I highly appreciate their quality of work and excellent customer service.",
     color: "#137333",
+  },
+  {
+    name: "Syed Tahir",
+    initial: "S",
+    date: "3 months ago",
+    text: "I am residing in Saudia and my biggest challenge was to find a reliable company who can install solar system in my absence without compromising the quality. I was lucky enough to find Big Tech Solar (Awais Sb) and they recently installed it perfectly.",
+    color: "#9334E8",
+  },
+  {
+    name: "Ali Rizam",
+    initial: "A",
+    date: "8 months ago",
+    text: "From the initial consultation to the final setup, every step was handled with professionalism, transparency, and technical expertise. The system is performing exceptionally well, and I'm already seeing the benefits in terms of energy efficiency and cost savings. Your commitment to quality and customer satisfaction truly sets you apart.",
+    color: "#D93025",
+  },
+  {
+    name: "Tanzeel Zulfiqar",
+    initial: "T",
+    date: "7 months ago",
+    text: "Very happy with their work! They installed a hybrid solar setup at my home and the system is working perfectly. Good service, good team, and honest people to deal with.",
+    color: "#1A73E8",
   },
 ];
 
