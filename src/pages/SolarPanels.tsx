@@ -266,7 +266,7 @@ export default function SolarPanels() {
             </p>
             <div className="mt-8 grid grid-cols-3 gap-4">
               {[
-                { k: "22%+", v: "Module efficiency" },
+                { k: "84%+", v: "Output at year 25" },
                 { k: "0.4%/yr", v: "Max degradation" },
                 { k: "25 yr", v: "Performance warranty" },
               ].map((s) => (
@@ -395,7 +395,7 @@ export default function SolarPanels() {
                   </div>
                   <div className="rounded-lg bg-solar-gray px-3 py-2">
                     <div className="text-[10px] uppercase tracking-wider text-solar-text-muted font-bold">
-                      Efficiency
+                      25-Yr Output
                     </div>
                     <div className="font-semibold text-solar-orange">{m.efficiency}</div>
                   </div>
