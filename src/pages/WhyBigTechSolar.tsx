@@ -3,7 +3,6 @@ import {
   Award,
   BadgeCheck,
   Banknote,
-  Battery,
   ClipboardCheck,
   HeartHandshake,
   Headphones,
