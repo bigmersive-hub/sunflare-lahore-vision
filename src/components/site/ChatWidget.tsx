@@ -159,7 +159,10 @@ export function ChatWidget() {
   };
 
   const toggleListen = () => {
-    if (!speechSupported) return;
+    if (!speechSupported) {
+      setError("Voice input isn't supported in this browser. Try Chrome on Android or Safari on iOS.");
+      return;
+    }
     if (listening) {
       recognitionRef.current?.stop();
       return;
@@ -180,13 +183,25 @@ export function ChatWidget() {
       }
     };
     rec.onend = () => setListening(false);
-    rec.onerror = () => setListening(false);
+    rec.onerror = (e: any) => {
+      setListening(false);
+      const err = e?.error;
+      if (err === "not-allowed" || err === "service-not-allowed") {
+        setError("Microphone permission was denied. Please allow mic access in your browser settings.");
+      } else if (err === "no-speech") {
+        setError("I didn't catch that. Please try again.");
+      } else if (err && err !== "aborted") {
+        setError(`Voice input error: ${err}`);
+      }
+    };
     recognitionRef.current = rec;
+    setError(null);
     setListening(true);
     try {
       rec.start();
-    } catch {
+    } catch (err) {
       setListening(false);
+      setError("Couldn't start voice input. Please try again.");
     }
   };
 
@@ -234,8 +249,19 @@ export function ChatWidget() {
               <button
                 onClick={() => {
                   setVoiceOut((v) => {
-                    if (v) window.speechSynthesis.cancel();
-                    return !v;
+                    const next = !v;
+                    if (!next) {
+                      window.speechSynthesis.cancel();
+                    } else {
+                      // Prime TTS on user gesture (required by iOS Safari)
+                      try {
+                        window.speechSynthesis.cancel();
+                        const u = new SpeechSynthesisUtterance(" ");
+                        u.volume = 0;
+                        window.speechSynthesis.speak(u);
+                      } catch {}
+                    }
+                    return next;
                   });
                 }}
                 aria-label={voiceOut ? "Mute voice" : "Enable voice"}
