@@ -126,6 +126,8 @@ const Index = () => {
         ]}
       />
 
+      <GoogleReviews />
+
       <Testimonials />
 
       <CTASection
