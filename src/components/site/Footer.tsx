@@ -54,7 +54,7 @@ export function Footer() {
 
           {cols.map((col) => (
             <div key={col.title}>
-              <h4 className="label-caps text-solar-orange mb-4 text-slate-50">{col.title}</h4>
+              <h4 className="label-caps text-solar-orange mb-4 text-white">{col.title}</h4>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.to}>
