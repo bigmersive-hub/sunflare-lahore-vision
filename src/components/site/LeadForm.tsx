@@ -167,25 +167,25 @@ export function LeadForm({
   if (variant === "calculator") {
     return (
       <form onSubmit={handleSubmit} className={cn("space-y-3", className)}>
-        <div className="flex flex-col sm:flex-row gap-2">
+        <div className="flex flex-col lg:flex-row gap-2">
           <Input
             value={form.monthly_bill}
             onChange={(e) => update("monthly_bill")(e.target.value)}
             placeholder="Your monthly WAPDA bill (PKR)"
-            className={cn("h-12", inputCls)}
+            className={cn("h-12 lg:flex-1", inputCls)}
             inputMode="numeric"
           />
           <Input
             value={form.phone}
             onChange={(e) => update("phone")(e.target.value)}
             placeholder="WhatsApp / Phone"
-            className={cn("h-12", inputCls)}
+            className={cn("h-12 lg:flex-1", inputCls)}
             inputMode="tel"
           />
           <Button
             type="submit"
             disabled={submitting}
-            className="h-12 px-6 bg-solar-orange hover:bg-solar-orange/90 text-white font-semibold rounded-md shadow-glow whitespace-nowrap"
+            className="h-12 w-full lg:w-auto px-6 bg-solar-orange hover:bg-solar-orange/90 text-white font-semibold rounded-md shadow-glow whitespace-nowrap"
           >
             {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Calculate My Savings"}
           </Button>
