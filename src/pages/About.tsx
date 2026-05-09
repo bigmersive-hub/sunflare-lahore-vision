@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Award, HeartHandshake, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { Award, ExternalLink, HeartHandshake, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { CTASection } from "@/components/site/CTASection";
