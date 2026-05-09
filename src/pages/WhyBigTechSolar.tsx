@@ -6,12 +6,11 @@ import {
   Battery,
   ClipboardCheck,
   HeartHandshake,
-  HeadphonesIcon,
+  Headphones,
   LineChart,
   MessageCircle,
   ShieldCheck,
   Sparkles,
-  Sun,
   Wrench,
   Zap,
 } from "lucide-react";
@@ -50,7 +49,7 @@ const DIFFERENTIATORS = [
     desc: "Our installation crews are AEDB-certified and trained in-house. Clean cabling, proper earthing, weather-sealed conduits — work that lasts 25+ years.",
   },
   {
-    icon: HeadphonesIcon,
+    icon: Headphones,
     title: "Lifetime After-Sales Support",
     desc: "We pick up the phone. Our customers stay with us for years because we treat post-installation service as seriously as the installation itself.",
   },
