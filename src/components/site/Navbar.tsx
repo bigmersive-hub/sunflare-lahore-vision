@@ -32,7 +32,6 @@ const NAV: NavGroup[] = [
     label: "About",
     items: [
       { label: "About Us", to: "/about" },
-      { label: "Our History", to: "/about/history" },
       { label: "Why Big Tech Solar", to: "/about/why-big-tech-solar" },
     ],
   },
