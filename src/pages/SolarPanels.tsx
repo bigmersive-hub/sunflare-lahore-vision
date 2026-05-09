@@ -96,6 +96,86 @@ const RESILIENCE = [
   { icon: Flame, title: "Class A Fire Rated", desc: "Fully fire-tested per IEC 61730 — non-combustible glass front, Class A roof rating." },
 ];
 
+// Brands we install in Pakistan — duplicated for seamless marquee loop
+const BRANDS = [
+  { name: "LONGi", tag: "Hi-MO Series" },
+  { name: "JinkoSolar", tag: "Tiger Neo" },
+  { name: "JA Solar", tag: "DeepBlue 4.0" },
+  { name: "Canadian Solar", tag: "TOPHiKu N-type" },
+  { name: "AIKO", tag: "Neostar ABC" },
+  { name: "Trina Solar", tag: "Vertex N" },
+  { name: "Risen Energy", tag: "Hyper-ion" },
+  { name: "Astronergy", tag: "ASTRO N" },
+];
+
+// Most-installed specific models in Pakistan (2025–26)
+const PK_MODELS = [
+  {
+    brand: "LONGi",
+    model: "Hi-MO X6 Explorer",
+    watt: "580 W",
+    cell: "Mono PERC HPBC",
+    efficiency: "22.3%",
+    note: "Pakistan's #1 selling residential panel — proven, bankable, widest service network.",
+  },
+  {
+    brand: "JinkoSolar",
+    model: "Tiger Neo N-type 78HL4-(V)",
+    watt: "620 W",
+    cell: "N-type TOPCon Bifacial",
+    efficiency: "22.7%",
+    note: "The bestseller in commercial rooftops — high yield, low LID, 30-year linear warranty.",
+  },
+  {
+    brand: "JA Solar",
+    model: "DeepBlue 4.0 Pro JAM72D40",
+    watt: "595 W",
+    cell: "N-type Bifacial Double Glass",
+    efficiency: "23.0%",
+    note: "Trusted by Pakistani EPCs for utility-scale projects — excellent low-light performance.",
+  },
+  {
+    brand: "Canadian Solar",
+    model: "TOPHiKu6 CS6.1-66TB",
+    watt: "615 W",
+    cell: "N-type TOPCon",
+    efficiency: "22.8%",
+    note: "Tier-1 N-type module favoured for industrial sheds and ground-mount in Punjab.",
+  },
+  {
+    brand: "AIKO",
+    model: "Neostar 2P 72-Cell ABC",
+    watt: "625 W",
+    cell: "All-Back-Contact (ABC)",
+    efficiency: "24.2%",
+    note: "Highest-efficiency module sold in Pakistan today — pure-black aesthetics, premium homes.",
+  },
+  {
+    brand: "Risen Energy",
+    model: "Hyper-ion RSM132-8-700BHDG",
+    watt: "595 W",
+    cell: "Heterojunction (HJT) Bifacial",
+    efficiency: "22.9%",
+    note: "HJT technology with the lowest temperature coefficient — ideal for hot Sindh/Punjab summers.",
+  },
+  {
+    brand: "Trina Solar",
+    model: "Vertex N TSM-NEG21C.20",
+    watt: "605 W",
+    cell: "N-type i-TOPCon",
+    efficiency: "23.2%",
+    note: "Premium bifacial gaining fast traction in Pakistan's commercial rooftop segment.",
+  },
+  {
+    brand: "Astronergy",
+    model: "ASTRO N7 CHSM72N(BG)-590",
+    watt: "590 W",
+    cell: "N-type TOPCon Bifacial",
+    efficiency: "22.85%",
+    note: "Tier-1 module from Chint Group — reliable, well-priced workhorse for SME installations.",
+  },
+];
+
 const FAQS = [
   {
     q: "Why does panel brand matter so much?",
@@ -135,6 +215,40 @@ export default function SolarPanels() {
         subtitle="Tier-1 Mono PERC and bifacial modules from Bloomberg-ranked manufacturers — engineered for 50°C heat, monsoon, and Lahore's dust."
         image={IMG.heroPanelsClose}
       />
+
+      {/* Brand carousel — Trusted Brands */}
+      <section className="py-10 bg-white border-b border-border">
+        <div className="container-bts">
+          <p className="text-center label-caps text-solar-text-muted mb-6">
+            Tier-1 brands we install across Pakistan
+          </p>
+        </div>
+        <div
+          className="relative overflow-hidden group"
+          style={{
+            maskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          }}
+        >
+          <div className="flex gap-4 w-max animate-marquee group-hover:[animation-play-state:paused]">
+            {[...BRANDS, ...BRANDS].map((b, i) => (
+              <div
+                key={`${b.name}-${i}`}
+                className="shrink-0 min-w-[220px] rounded-xl border border-border bg-solar-gray px-6 py-5 flex flex-col items-center justify-center hover:border-solar-orange hover:shadow-card transition-all"
+              >
+                <span className="font-display text-2xl text-solar-navy tracking-tight">
+                  {b.name}
+                </span>
+                <span className="mt-1 text-xs uppercase tracking-wider text-solar-text-muted font-semibold">
+                  {b.tag}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Intro */}
       <section className="section-pad bg-background">
@@ -243,6 +357,57 @@ export default function SolarPanels() {
           </div>
           <p className="mt-8 text-center text-sm text-solar-text-muted">
             Need help choosing? <Link to="/contact" className="text-solar-orange font-semibold hover:underline">Talk to an engineer</Link> — we'll match the panel to your roof and bill.
+          </p>
+        </div>
+      </section>
+
+      {/* Featured Pakistan Models */}
+      <section className="section-pad bg-solar-gray">
+        <div className="container-bts">
+          <SectionHeader
+            eyebrow="Models We Install in Pakistan"
+            title="The Modules Powering Pakistani Roofs in 2025"
+            subtitle="The exact viral models from each Tier-1 brand — the ones our engineers spec, source and stand behind."
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-2">
+            {PK_MODELS.map((m) => (
+              <div
+                key={m.model}
+                className="reveal rounded-2xl bg-white p-6 md:p-7 shadow-card hover:shadow-elegant transition-shadow border border-border"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="label-caps text-solar-orange">{m.brand}</p>
+                    <h3 className="mt-1 font-display text-xl md:text-2xl leading-tight">
+                      {m.model}
+                    </h3>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-solar-navy text-white text-xs font-bold px-3 py-1.5">
+                    {m.watt}
+                  </span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div className="rounded-lg bg-solar-gray px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-solar-text-muted font-bold">
+                      Cell Type
+                    </div>
+                    <div className="font-semibold text-solar-text">{m.cell}</div>
+                  </div>
+                  <div className="rounded-lg bg-solar-gray px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-solar-text-muted font-bold">
+                      Efficiency
+                    </div>
+                    <div className="font-semibold text-solar-orange">{m.efficiency}</div>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm text-solar-text-muted leading-relaxed">
+                  {m.note}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-center text-sm text-solar-text-muted">
+            Prices and stock change weekly — <Link to="/contact" className="text-solar-orange font-semibold hover:underline">request a live quote</Link> for the exact model that fits your project.
           </p>
         </div>
       </section>
