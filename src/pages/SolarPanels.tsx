@@ -35,7 +35,7 @@ const FEATURES = [
   {
     icon: Layers,
     title: "Mono PERC & Bifacial Cells",
-    desc: "Premium monocrystalline PERC technology generates 22%+ efficiency. Bifacial models capture reflected light from the back side for an extra 5–15% yield.",
+    desc: "Premium monocrystalline PERC technology generates 84%+ 25-year output. Bifacial models capture reflected light from the back side for an extra 5–15% yield.",
   },
   {
     icon: Thermometer,
@@ -56,7 +56,7 @@ const SPECS = [
     fit: "Residential rooftops",
     bullets: [
       "144 half-cut Mono PERC cells",
-      "21.1% module efficiency",
+      "84.8% output at year 25",
       "Anti-reflective tempered glass",
       "PID-resistant, salt-mist & ammonia certified",
     ],
@@ -68,7 +68,7 @@ const SPECS = [
     fit: "Homes & commercial rooftops",
     bullets: [
       "N-type TOPCon bifacial cells",
-      "22.4% front-side efficiency",
+      "87.4% output at year 25",
       "Up to +15% rear-side gain",
       "30-year linear performance warranty",
     ],
@@ -81,7 +81,7 @@ const SPECS = [
     fit: "Large C&I & ground-mount",
     bullets: [
       "Heterojunction (HJT) cell technology",
-      "23%+ efficiency, lowest LCOE",
+      "88% output at year 25, lowest LCOE",
       "Excellent low-light performance",
       "Best-in-class temp coefficient -0.24%/°C",
     ],
