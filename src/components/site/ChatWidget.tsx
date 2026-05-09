@@ -244,6 +244,17 @@ export function ChatWidget() {
                 {voiceOut ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
               </button>
             )}
+            <button
+              onClick={() => {
+                if (ttsSupported) window.speechSynthesis.cancel();
+                recognitionRef.current?.stop();
+                setOpen(false);
+              }}
+              aria-label="Close chat"
+              className="h-8 w-8 rounded-full hover:bg-white/10 flex items-center justify-center"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
           {/* Messages */}
