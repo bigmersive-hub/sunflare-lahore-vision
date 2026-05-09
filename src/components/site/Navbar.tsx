@@ -8,16 +8,14 @@ import { QuoteDialog } from "./QuoteDialog";
 
 type NavGroup = {
   label: string;
-  items: { label: string; to: string }[];
+  to?: string;
+  items?: { label: string; to: string }[];
 };
 
 const NAV: NavGroup[] = [
   {
     label: "Residential Solar",
-    items: [
-      { label: "How Solar Works", to: "/how-solar-works" },
-      { label: "Installation Process", to: "/installation-process" },
-    ],
+    to: "/residential-solar",
   },
   {
     label: "Energy Solutions",
@@ -83,7 +81,22 @@ export function Navbar() {
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">
             {NAV.map((group) => (
-              <DesktopDropdown key={group.label} group={group} />
+              group.items ? (
+                <DesktopDropdown key={group.label} group={group} />
+              ) : (
+                <NavLink
+                  key={group.label}
+                  to={group.to!}
+                  className={({ isActive }) =>
+                    cn(
+                      "px-3 py-2 text-sm font-semibold transition-colors",
+                      isActive ? "text-white" : "text-white/90 hover:text-white"
+                    )
+                  }
+                >
+                  {group.label}
+                </NavLink>
+              )
             ))}
           </nav>
 
@@ -116,6 +129,7 @@ export function Navbar() {
         <div className="container-bts pt-24 pb-10 h-full overflow-y-auto">
           <div className="space-y-2">
             {NAV.map((group) => (
+              group.items ? (
               <details key={group.label} className="group border-b border-white/10 py-3">
                 <summary className="flex items-center justify-between cursor-pointer text-white font-semibold text-lg list-none">
                   {group.label}
@@ -133,6 +147,15 @@ export function Navbar() {
                   ))}
                 </div>
               </details>
+              ) : (
+                <NavLink
+                  key={group.label}
+                  to={group.to!}
+                  className="block border-b border-white/10 py-4 text-white font-semibold text-lg"
+                >
+                  {group.label}
+                </NavLink>
+              )
             ))}
           </div>
           <Button
