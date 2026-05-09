@@ -7,9 +7,8 @@ const cols = [
   {
     title: "Solar Industries",
     links: [
-      { label: "\u200B", to: "" },
-      { label: "Installation Process", to: "/installation-process" },
       { label: "Residential Systems", to: "/residential-solar" },
+      { label: "Commercial/Industrial Systems", to: "/commercial-industrial-solar" },
     ],
   },
   {
