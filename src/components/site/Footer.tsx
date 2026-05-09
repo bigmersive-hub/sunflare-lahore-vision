@@ -5,7 +5,7 @@ import { CONTACT, mailLink, telLink, whatsappLink } from "@/lib/contact";
 
 const cols = [
   {
-    title: "Solar Industries",
+    title: "Residential Solar",
     links: [
       { label: "Residential Systems", to: "/residential-solar" },
       { label: "Commercial/Industrial Systems", to: "/commercial-industrial-solar" },
