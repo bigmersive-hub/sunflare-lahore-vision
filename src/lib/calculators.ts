@@ -107,11 +107,14 @@ export function calcBackup({ loads, batteryKwh }: BackupInput): BackupResult {
   );
   const usable = batteryKwh * SOLAR_CONST.batteryUsableFraction * 1000; // Wh
   const runtimeHours = totalLoadW > 0 ? usable / totalLoadW : 0;
-  const recommendedBatteryKwh = Math.max(
-    2.5,
-    Math.ceil(((totalLoadW * 4) / 1000 / SOLAR_CONST.batteryUsableFraction) * 2) / 2
-  ); // size for ~4 hrs backup, round to 0.5 kWh
-  const perOption = [2.5, 5, 10, 15, 20].map((kwh) => ({
+  const recommendedBatteryKwh = Math.min(
+    SOLAR_CONST.maxBatteryKwh,
+    Math.max(
+      5,
+      Math.ceil(((totalLoadW * 4) / 1000 / SOLAR_CONST.batteryUsableFraction) * 2) / 2
+    )
+  ); // size for ~4 hrs backup, round to 0.5 kWh, clamp 5–32
+  const perOption = [5, 10, 16, 20, 25, 32].map((kwh) => ({
     kwh,
     hours: totalLoadW > 0 ? round1((kwh * SOLAR_CONST.batteryUsableFraction * 1000) / totalLoadW) : 0,
   }));
