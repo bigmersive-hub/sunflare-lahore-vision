@@ -3,8 +3,8 @@
 
 export const SOLAR_CONST = {
   tariffPerUnit: 60,            // PKR per kWh (avg slab incl. taxes for typical residential)
-  systemCostPerKw: 165000,      // PKR per kW installed (on-grid, 2026 estimate)
-  hybridCostPerKw: 230000,      // PKR per kW with battery hybrid
+  systemCostPerKw: 155000,      // PKR per kW installed (on-grid, 2026 estimate)
+  hybridCostPerKw: 185000,      // PKR per kW with hybrid inverter (battery costed separately)
   peakSunHours: 5,              // Lahore avg
   panelWatt: 580,               // Tier-1 panel
   inverterOversize: 1.1,
@@ -21,8 +21,11 @@ export const SOLAR_CONST = {
   kgCo2PerKwhGrid: 0.45,
   kgCo2PerLitreFuel: 2.6,
   // Hybrid extras
-  batteryCostPerKwh: 90000,     // PKR per kWh of lithium battery
+  batteryCostPerKwh: 70000,     // PKR per kWh of lithium battery
   minHybridKw: 6,               // we only sell hybrid systems 6 kW and up
+  maxHybridKw: 16,              // cap recommendation at 16 kW residential/SMB
+  maxBatteryKwh: 32,            // cap battery bank at 32 kWh
+  financeMonths: 36,            // 0% partner financing horizon for "from PKR/mo" display
 };
 
 export const APPLIANCES = [
@@ -104,11 +107,14 @@ export function calcBackup({ loads, batteryKwh }: BackupInput): BackupResult {
   );
   const usable = batteryKwh * SOLAR_CONST.batteryUsableFraction * 1000; // Wh
   const runtimeHours = totalLoadW > 0 ? usable / totalLoadW : 0;
-  const recommendedBatteryKwh = Math.max(
-    2.5,
-    Math.ceil(((totalLoadW * 4) / 1000 / SOLAR_CONST.batteryUsableFraction) * 2) / 2
-  ); // size for ~4 hrs backup, round to 0.5 kWh
-  const perOption = [2.5, 5, 10, 15, 20].map((kwh) => ({
+  const recommendedBatteryKwh = Math.min(
+    SOLAR_CONST.maxBatteryKwh,
+    Math.max(
+      5,
+      Math.ceil(((totalLoadW * 4) / 1000 / SOLAR_CONST.batteryUsableFraction) * 2) / 2
+    )
+  ); // size for ~4 hrs backup, round to 0.5 kWh, clamp 5–32
+  const perOption = [5, 10, 16, 20, 25, 32].map((kwh) => ({
     kwh,
     hours: totalLoadW > 0 ? round1((kwh * SOLAR_CONST.batteryUsableFraction * 1000) / totalLoadW) : 0,
   }));
@@ -228,6 +234,7 @@ export interface SystemRoiResult {
   batteryKwh: number;
   roofAreaSqft: number;
   systemCost: number;
+  monthlyInstallment: number;
   monthlySavings: number;
   paybackYears: number;
   lifetimeSavings: number;
@@ -260,16 +267,23 @@ export function calcSystemAndRoi({
   const shadeFactor = shading === "none" ? 1 : shading === "some" ? 0.85 : 0.65;
   const buffer = propertyType === "Factory" ? 1.2 : propertyType === "Commercial Plaza" ? 1.15 : 1.05;
   const computedKw = (effectiveDailyKwh / (sun * shadeFactor)) * buffer;
-  const recommendedKw = Math.max(c.minHybridKw, Math.ceil(computedKw * 2) / 2); // round up to 0.5
+  const recommendedKw = Math.min(
+    c.maxHybridKw,
+    Math.max(c.minHybridKw, Math.ceil(computedKw * 2) / 2)
+  );
 
   const panelCount = Math.ceil((recommendedKw * 1000) / c.panelWatt);
   const inverterKw = round1(recommendedKw * c.inverterOversize);
   // battery sized for ~4 hours of total connected load, min 5 kWh, round to 0.5
   const batteryRaw = (totalLoadW * 4) / 1000 / c.batteryUsableFraction;
-  const batteryKwh = Math.max(5, Math.ceil(batteryRaw * 2) / 2);
+  const batteryKwh = Math.min(
+    c.maxBatteryKwh,
+    Math.max(5, Math.ceil(batteryRaw * 2) / 2)
+  );
   const roofAreaSqft = Math.ceil(panelCount * 22);
 
   const systemCost = recommendedKw * c.hybridCostPerKw + batteryKwh * c.batteryCostPerKwh;
+  const monthlyInstallment = Math.round(systemCost / c.financeMonths);
   const monthlyUnits = Math.round(effectiveDailyKwh * 30);
   const monthlySavings = monthlyUnits * c.tariffPerUnit * 0.9;
   const paybackYears = monthlySavings > 0 ? systemCost / (monthlySavings * 12) : Infinity;
@@ -291,6 +305,7 @@ export function calcSystemAndRoi({
     batteryKwh,
     roofAreaSqft,
     systemCost,
+    monthlyInstallment,
     monthlySavings,
     paybackYears: round1(paybackYears),
     lifetimeSavings,

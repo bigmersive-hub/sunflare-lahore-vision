@@ -8,7 +8,7 @@ import { ResultTile } from "./ResultTile";
 
 export function BackupCalculator() {
   const [loads, setLoads] = useState<Record<string, number>>({ fan: 2, led: 4, tv: 1, fridge: 1 });
-  const [batteryKwh, setBatteryKwh] = useState("5");
+  const [batteryKwh, setBatteryKwh] = useState("10");
   const [unlocked, setUnlocked] = useState(false);
 
   const result = useMemo(
@@ -60,7 +60,7 @@ export function BackupCalculator() {
           <Select value={batteryKwh} onValueChange={setBatteryKwh}>
             <SelectTrigger className="h-12"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {[2.5, 5, 10, 15, 20].map((k) => (
+              {[5, 10, 16, 20, 25, 32].map((k) => (
                 <SelectItem key={k} value={String(k)}>{k} kWh</SelectItem>
               ))}
             </SelectContent>
@@ -95,7 +95,7 @@ export function BackupCalculator() {
           </div>
           <div>
             <p className="label-caps text-solar-orange mb-2">Battery Size vs Runtime</p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
               {result.perOption.map((o) => (
                 <div key={o.kwh} className="rounded-xl border border-border bg-white p-3 text-center">
                   <p className="font-display text-lg text-solar-navy">{o.kwh} kWh</p>
