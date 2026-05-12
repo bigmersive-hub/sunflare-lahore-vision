@@ -141,28 +141,56 @@ export function SystemRoiCalculator() {
         />
       ) : (
         <div className="space-y-4">
+          {/* Hero summary — savings-first framing */}
+          <div className="rounded-3xl bg-gradient-to-br from-solar-orange to-solar-orange/80 text-white p-6 md:p-7 shadow-glow">
+            <p className="label-caps text-white/90 mb-1">Your Recommended Hybrid Solar</p>
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+              <p className="font-display text-4xl md:text-5xl leading-none">
+                {fmtNum(result.recommendedKw)} kW
+              </p>
+              <p className="text-white/90 text-sm md:text-base">
+                + {fmtNum(result.batteryKwh)} kWh battery backup
+              </p>
+            </div>
+            <div className="mt-5 grid sm:grid-cols-3 gap-3">
+              <div className="rounded-2xl bg-white/10 backdrop-blur px-4 py-3">
+                <p className="text-white/80 text-xs uppercase tracking-wide">Starts from</p>
+                <p className="font-display text-2xl">{fmtPKR(result.systemCost)}</p>
+                <p className="text-white/80 text-xs mt-0.5">or ~{fmtPKR(result.monthlyInstallment)}/mo on easy installments</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 backdrop-blur px-4 py-3">
+                <p className="text-white/80 text-xs uppercase tracking-wide">You save</p>
+                <p className="font-display text-2xl">{fmtPKR(result.monthlySavings)}/mo</p>
+                <p className="text-white/80 text-xs mt-0.5">on your electricity bill</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 backdrop-blur px-4 py-3">
+                <p className="text-white/80 text-xs uppercase tracking-wide">Pays back in</p>
+                <p className="font-display text-2xl">{fmtNum(result.paybackYears)} yrs</p>
+                <p className="text-white/80 text-xs mt-0.5">then 100% free electricity</p>
+              </div>
+            </div>
+          </div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <ResultTile
-              label="Recommended Hybrid System"
-              value={`${fmtNum(result.recommendedKw)} kW`}
-              caption={`Covers ~${fmtNum(result.monthlyUnits, 0)} units/month`}
-              highlight
+              label="Energy Generated"
+              value={`~${fmtNum(result.monthlyUnits, 0)} units/mo`}
+              caption="Covers your monthly usage"
             />
             <ResultTile label="Solar Panels" value={`${result.panelCount}`} caption="Tier-1, ~580 W each" />
             <ResultTile label="Hybrid Inverter" value={`${fmtNum(result.inverterKw)} kW`} caption="On-grid + backup" />
             <ResultTile label="Battery Bank" value={`${fmtNum(result.batteryKwh)} kWh`} caption="Lithium, ~4 hrs essentials" />
             <ResultTile label="Roof Area Needed" value={`${result.roofAreaSqft} sqft`} caption="Approx clear roof" />
-            <ResultTile label="Estimated System Cost" value={fmtPKR(result.systemCost)} caption="Hybrid + battery, installed" />
-            <ResultTile label="Monthly Savings" value={fmtPKR(result.monthlySavings)} caption="vs current tariff" />
-            <ResultTile label="Payback Period" value={`${fmtNum(result.paybackYears)} yrs`} caption="At current tariffs" />
             <ResultTile
               label="25-Year Net Savings"
               value={fmtPKR(result.lifetimeSavings)}
-              caption={`Lifetime ROI ~${result.lifetimeRoiPct}%`}
+              caption={`Lifetime ROI ~${result.lifetimeRoiPct}% — money back in your pocket`}
+              highlight
             />
           </div>
           <p className="text-xs text-solar-text-muted">
-            Hybrid systems include battery backup and net-metering capability. Final numbers depend on your roof, shading and tariff slab — book a free site visit for an exact quote.
+            Indicative pricing for hybrid systems including Tier-1 panels, hybrid inverter, lithium battery and standard installation.
+            Easy monthly installments available via partner banks. Final numbers depend on your roof and tariff slab — book a free site visit for an exact quote.
           </p>
         </div>
       )}
