@@ -231,6 +231,7 @@ export interface SystemRoiResult {
   batteryKwh: number;
   roofAreaSqft: number;
   systemCost: number;
+  monthlyInstallment: number;
   monthlySavings: number;
   paybackYears: number;
   lifetimeSavings: number;
