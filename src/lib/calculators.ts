@@ -207,3 +207,93 @@ export function calcSize({ monthlyBillPkr, propertyType }: SizeInput): SizeResul
 function round1(n: number) {
   return Math.round(n * 10) / 10;
 }
+
+// ---------- Combined System Size + ROI (hybrid only, min 6 kW) ----------
+export interface SystemRoiInput {
+  loads: Record<string, number>;            // applianceId -> qty
+  hours: Record<string, number>;            // applianceId -> hours/day
+  propertyType: "Home" | "Office" | "Factory" | "Commercial Plaza";
+  shading: "none" | "some" | "heavy";
+  monthlyBillPkr?: number;                  // optional override / cross-check
+  peakSunHours?: number;                    // optional advanced override
+}
+export interface SystemRoiResult {
+  totalLoadW: number;
+  applianceDailyKwh: number;
+  effectiveDailyKwh: number;
+  monthlyUnits: number;
+  recommendedKw: number;
+  panelCount: number;
+  inverterKw: number;
+  batteryKwh: number;
+  roofAreaSqft: number;
+  systemCost: number;
+  monthlySavings: number;
+  paybackYears: number;
+  lifetimeSavings: number;
+  lifetimeRoiPct: number;
+}
+export function calcSystemAndRoi({
+  loads,
+  hours,
+  propertyType,
+  shading,
+  monthlyBillPkr,
+  peakSunHours,
+}: SystemRoiInput): SystemRoiResult {
+  const c = SOLAR_CONST;
+  const sun = peakSunHours && peakSunHours > 0 ? peakSunHours : c.peakSunHours;
+
+  const totalLoadW = APPLIANCES.reduce(
+    (sum, a) => sum + (loads[a.id] || 0) * a.watts,
+    0
+  );
+  const applianceDailyKwh = APPLIANCES.reduce(
+    (sum, a) => sum + ((loads[a.id] || 0) * a.watts * (hours[a.id] ?? a.defaultHours)) / 1000,
+    0
+  );
+  const billDailyKwh = monthlyBillPkr && monthlyBillPkr > 0
+    ? monthlyBillPkr / c.tariffPerUnit / 30
+    : 0;
+  const effectiveDailyKwh = Math.max(applianceDailyKwh, billDailyKwh);
+
+  const shadeFactor = shading === "none" ? 1 : shading === "some" ? 0.85 : 0.65;
+  const buffer = propertyType === "Factory" ? 1.2 : propertyType === "Commercial Plaza" ? 1.15 : 1.05;
+  const computedKw = (effectiveDailyKwh / (sun * shadeFactor)) * buffer;
+  const recommendedKw = Math.max(c.minHybridKw, Math.ceil(computedKw * 2) / 2); // round up to 0.5
+
+  const panelCount = Math.ceil((recommendedKw * 1000) / c.panelWatt);
+  const inverterKw = round1(recommendedKw * c.inverterOversize);
+  // battery sized for ~4 hours of total connected load, min 5 kWh, round to 0.5
+  const batteryRaw = (totalLoadW * 4) / 1000 / c.batteryUsableFraction;
+  const batteryKwh = Math.max(5, Math.ceil(batteryRaw * 2) / 2);
+  const roofAreaSqft = Math.ceil(panelCount * 22);
+
+  const systemCost = recommendedKw * c.hybridCostPerKw + batteryKwh * c.batteryCostPerKwh;
+  const monthlyUnits = Math.round(effectiveDailyKwh * 30);
+  const monthlySavings = monthlyUnits * c.tariffPerUnit * 0.9;
+  const paybackYears = monthlySavings > 0 ? systemCost / (monthlySavings * 12) : Infinity;
+
+  let lifetime = 0;
+  for (let y = 0; y < c.lifetimeYears; y++) {
+    lifetime += monthlySavings * 12 * Math.pow(1 - c.degradationPerYear, y);
+  }
+  const lifetimeSavings = lifetime - systemCost;
+
+  return {
+    totalLoadW,
+    applianceDailyKwh: round1(applianceDailyKwh),
+    effectiveDailyKwh: round1(effectiveDailyKwh),
+    monthlyUnits,
+    recommendedKw,
+    panelCount,
+    inverterKw,
+    batteryKwh,
+    roofAreaSqft,
+    systemCost,
+    monthlySavings,
+    paybackYears: round1(paybackYears),
+    lifetimeSavings,
+    lifetimeRoiPct: Math.round((lifetimeSavings / systemCost) * 100),
+  };
+}
