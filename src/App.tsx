@@ -14,6 +14,7 @@ import BatteryStorage from "./pages/BatteryStorage.tsx";
 import About from "./pages/About.tsx";
 import WhyBigTechSolar from "./pages/WhyBigTechSolar.tsx";
 import TalkToExpert from "./pages/TalkToExpert.tsx";
+import Calculators from "./pages/Calculators.tsx";
 import { IMG } from "@/lib/images";
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const App = () => (
           <Route path="/why-big-tech-solar" element={<WhyBigTechSolar />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/talk-to-expert" element={<TalkToExpert />} />
+          <Route path="/calculators" element={<Calculators />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

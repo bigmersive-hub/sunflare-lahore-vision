@@ -30,6 +30,7 @@ const cols = [
     links: [
       { label: "Contact Us", to: "/contact" },
       { label: "Talk to an Expert", to: "/talk-to-expert" },
+      { label: "Solar Calculators", to: "/calculators" },
     ],
   },
 ];
