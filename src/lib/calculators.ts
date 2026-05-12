@@ -20,18 +20,21 @@ export const SOLAR_CONST = {
   // CO2
   kgCo2PerKwhGrid: 0.45,
   kgCo2PerLitreFuel: 2.6,
+  // Hybrid extras
+  batteryCostPerKwh: 90000,     // PKR per kWh of lithium battery
+  minHybridKw: 6,               // we only sell hybrid systems 6 kW and up
 };
 
 export const APPLIANCES = [
-  { id: "fan", label: "Ceiling Fan", watts: 80 },
-  { id: "led", label: "LED Light", watts: 12 },
-  { id: "tv", label: "LED TV", watts: 100 },
-  { id: "fridge", label: "Refrigerator", watts: 200 },
-  { id: "ac1", label: "Inverter AC (1 ton)", watts: 900 },
-  { id: "ac15", label: "Inverter AC (1.5 ton)", watts: 1300 },
-  { id: "pump", label: "Water Pump", watts: 750 },
-  { id: "iron", label: "Iron", watts: 1000 },
-  { id: "microwave", label: "Microwave", watts: 1100 },
+  { id: "fan", label: "Ceiling Fan", watts: 80, defaultHours: 10 },
+  { id: "led", label: "LED Light", watts: 12, defaultHours: 6 },
+  { id: "tv", label: "LED TV", watts: 100, defaultHours: 4 },
+  { id: "fridge", label: "Refrigerator", watts: 200, defaultHours: 24 },
+  { id: "ac1", label: "Inverter AC (1 ton)", watts: 900, defaultHours: 6 },
+  { id: "ac15", label: "Inverter AC (1.5 ton)", watts: 1300, defaultHours: 6 },
+  { id: "pump", label: "Water Pump", watts: 750, defaultHours: 1 },
+  { id: "iron", label: "Iron", watts: 1000, defaultHours: 0.5 },
+  { id: "microwave", label: "Microwave", watts: 1100, defaultHours: 0.3 },
 ] as const;
 
 export type ApplianceId = typeof APPLIANCES[number]["id"];
