@@ -3,8 +3,8 @@
 
 export const SOLAR_CONST = {
   tariffPerUnit: 60,            // PKR per kWh (avg slab incl. taxes for typical residential)
-  systemCostPerKw: 165000,      // PKR per kW installed (on-grid, 2026 estimate)
-  hybridCostPerKw: 230000,      // PKR per kW with battery hybrid
+  systemCostPerKw: 155000,      // PKR per kW installed (on-grid, 2026 estimate)
+  hybridCostPerKw: 185000,      // PKR per kW with hybrid inverter (battery costed separately)
   peakSunHours: 5,              // Lahore avg
   panelWatt: 580,               // Tier-1 panel
   inverterOversize: 1.1,
@@ -21,8 +21,11 @@ export const SOLAR_CONST = {
   kgCo2PerKwhGrid: 0.45,
   kgCo2PerLitreFuel: 2.6,
   // Hybrid extras
-  batteryCostPerKwh: 90000,     // PKR per kWh of lithium battery
+  batteryCostPerKwh: 70000,     // PKR per kWh of lithium battery
   minHybridKw: 6,               // we only sell hybrid systems 6 kW and up
+  maxHybridKw: 16,              // cap recommendation at 16 kW residential/SMB
+  maxBatteryKwh: 32,            // cap battery bank at 32 kWh
+  financeMonths: 36,            // 0% partner financing horizon for "from PKR/mo" display
 };
 
 export const APPLIANCES = [
