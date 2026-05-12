@@ -263,16 +263,23 @@ export function calcSystemAndRoi({
   const shadeFactor = shading === "none" ? 1 : shading === "some" ? 0.85 : 0.65;
   const buffer = propertyType === "Factory" ? 1.2 : propertyType === "Commercial Plaza" ? 1.15 : 1.05;
   const computedKw = (effectiveDailyKwh / (sun * shadeFactor)) * buffer;
-  const recommendedKw = Math.max(c.minHybridKw, Math.ceil(computedKw * 2) / 2); // round up to 0.5
+  const recommendedKw = Math.min(
+    c.maxHybridKw,
+    Math.max(c.minHybridKw, Math.ceil(computedKw * 2) / 2)
+  );
 
   const panelCount = Math.ceil((recommendedKw * 1000) / c.panelWatt);
   const inverterKw = round1(recommendedKw * c.inverterOversize);
   // battery sized for ~4 hours of total connected load, min 5 kWh, round to 0.5
   const batteryRaw = (totalLoadW * 4) / 1000 / c.batteryUsableFraction;
-  const batteryKwh = Math.max(5, Math.ceil(batteryRaw * 2) / 2);
+  const batteryKwh = Math.min(
+    c.maxBatteryKwh,
+    Math.max(5, Math.ceil(batteryRaw * 2) / 2)
+  );
   const roofAreaSqft = Math.ceil(panelCount * 22);
 
   const systemCost = recommendedKw * c.hybridCostPerKw + batteryKwh * c.batteryCostPerKwh;
+  const monthlyInstallment = Math.round(systemCost / c.financeMonths);
   const monthlyUnits = Math.round(effectiveDailyKwh * 30);
   const monthlySavings = monthlyUnits * c.tariffPerUnit * 0.9;
   const paybackYears = monthlySavings > 0 ? systemCost / (monthlySavings * 12) : Infinity;
@@ -294,6 +301,7 @@ export function calcSystemAndRoi({
     batteryKwh,
     roofAreaSqft,
     systemCost,
+    monthlyInstallment,
     monthlySavings,
     paybackYears: round1(paybackYears),
     lifetimeSavings,
