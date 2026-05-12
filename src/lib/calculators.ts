@@ -60,6 +60,7 @@ export interface RoiInput {
 export interface RoiResult {
   recommendedKw: number;
   systemCost: number;
+  monthlyInstallment: number;
   monthlySavings: number;
   paybackYears: number;
   lifetimeSavings: number;
