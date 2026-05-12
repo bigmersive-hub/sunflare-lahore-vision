@@ -1,31 +1,29 @@
 import { useState } from "react";
-import { Calculator, BatteryCharging, Fuel, Ruler } from "lucide-react";
+import { Sun, BatteryCharging, Fuel } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
-import { RoiCalculator } from "@/components/calculators/RoiCalculator";
+import { SystemRoiCalculator } from "@/components/calculators/SystemRoiCalculator";
 import { BackupCalculator } from "@/components/calculators/BackupCalculator";
 import { GeneratorVsSolarCalculator } from "@/components/calculators/GeneratorVsSolarCalculator";
-import { SystemSizeCalculator } from "@/components/calculators/SystemSizeCalculator";
 import { IMG } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
-type TabId = "roi" | "backup" | "genvs" | "size";
+type TabId = "system" | "backup" | "genvs";
 
 const TABS: { id: TabId; label: string; short: string; icon: React.ComponentType<{ className?: string }>; desc: string }[] = [
-  { id: "roi", label: "ROI & Payback", short: "ROI", icon: Calculator, desc: "See exact savings, payback period and 25-year returns in PKR." },
+  { id: "system", label: "System Size & ROI", short: "System & ROI", icon: Sun, desc: "Add your appliances and get the right hybrid system size, cost, payback and 25-year savings." },
   { id: "backup", label: "Backup Duration", short: "Backup", icon: BatteryCharging, desc: "Find out how long your battery will run during load-shedding." },
   { id: "genvs", label: "Generator vs Solar", short: "Gen vs Solar", icon: Fuel, desc: "Compare 5-year generator costs against a hybrid solar system." },
-  { id: "size", label: "System Size", short: "System Size", icon: Ruler, desc: "Get the right kW size, panel count and roof area for your property." },
 ];
 
 export default function CalculatorsPage() {
-  const [tab, setTab] = useState<TabId>("roi");
+  const [tab, setTab] = useState<TabId>("system");
   const active = TABS.find((t) => t.id === tab)!;
 
   return (
     <SiteLayout
-      title="Solar Calculators Pakistan — ROI, Backup, System Size"
-      description="Free Pakistan solar calculators in PKR. Estimate ROI, payback, battery backup hours, generator vs solar costs and the right system size for your home or business."
+      title="Solar Calculators Pakistan — System Size, ROI & Backup"
+      description="Free Pakistan solar calculators in PKR. Size your hybrid system from appliances, see ROI and payback, battery backup hours and generator vs solar costs."
     >
       <PageHero
         eyebrow="Built For Pakistan"
@@ -73,10 +71,9 @@ export default function CalculatorsPage() {
               <p className="text-solar-text-muted">{active.desc}</p>
             </div>
 
-            {tab === "roi" && <RoiCalculator />}
+            {tab === "system" && <SystemRoiCalculator />}
             {tab === "backup" && <BackupCalculator />}
             {tab === "genvs" && <GeneratorVsSolarCalculator />}
-            {tab === "size" && <SystemSizeCalculator />}
           </div>
 
           <p className="text-center text-xs text-solar-text-muted mt-6 max-w-2xl mx-auto">
