@@ -22,8 +22,8 @@ export default function CalculatorsPage() {
 
   return (
     <SiteLayout
-      title="Solar Calculators Pakistan — System Size, ROI & Backup"
-      description="Free Pakistan solar calculators in PKR. Size your hybrid system from appliances, see ROI and payback, battery backup hours and generator vs solar costs."
+      title="Solar Calculators — Size, ROI & Backup"
+      description="Free Pakistan solar calculators in PKR. Size your hybrid system, see ROI & payback, battery backup hours and generator vs solar costs."
     >
       <PageHero
         eyebrow="Built For Pakistan"

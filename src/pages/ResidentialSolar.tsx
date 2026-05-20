@@ -130,7 +130,7 @@ export default function ResidentialSolar() {
   return (
     <SiteLayout
       title="Residential Solar Installation in Lahore"
-      description="Premium residential solar systems for Lahore homes. Cut your WAPDA bill by up to 90%, end load shedding, and pay back your investment in 3–4 years. Free survey and quote."
+      description="Premium residential solar for Lahore homes. Cut WAPDA bills by up to 90%, end load shedding, pay back in 3–4 years. Free site survey & quote."
     >
       <PageHero
         eyebrow="For Lahore Homes"

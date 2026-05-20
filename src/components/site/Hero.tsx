@@ -64,6 +64,9 @@ export function Hero({
             <img
               src={slide.image}
               alt=""
+              {...(i === 0
+                ? { fetchPriority: "high" as const, loading: "eager" as const, decoding: "async" as const }
+                : { loading: "lazy" as const, decoding: "async" as const })}
               className="absolute inset-0 h-full w-full object-cover scale-105 motion-safe:animate-[mesh-drift_22s_ease-in-out_infinite]"
             />
           )}

@@ -12,6 +12,18 @@ interface SiteLayoutProps {
   description?: string;
 }
 
+const SITE_URL = "https://bigtechsolar.lovable.app";
+const BRAND = "Big Tech Solar";
+
+function upsertMeta(selector: string, create: () => HTMLElement, set: (el: HTMLElement) => void) {
+  let el = document.head.querySelector(selector) as HTMLElement | null;
+  if (!el) {
+    el = create();
+    document.head.appendChild(el);
+  }
+  set(el);
+}
+
 export function SiteLayout({ children, title, description }: SiteLayoutProps) {
   const ref = useReveal();
   const loc = useLocation();
@@ -21,17 +33,63 @@ export function SiteLayout({ children, title, description }: SiteLayoutProps) {
   }, [loc.pathname]);
 
   useEffect(() => {
-    if (title) document.title = `${title} | Big Tech Solar`;
+    const fullTitle = title
+      ? title.toLowerCase().includes(BRAND.toLowerCase())
+        ? title
+        : `${title} | ${BRAND}`
+      : `${BRAND} | Lahore's Premier Solar Installation Company`;
+    document.title = fullTitle;
+
+    const url = `${SITE_URL}${loc.pathname}`;
+
     if (description) {
-      let meta = document.querySelector('meta[name="description"]');
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.setAttribute("name", "description");
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute("content", description);
+      upsertMeta(
+        'meta[name="description"]',
+        () => Object.assign(document.createElement("meta"), { name: "description" }),
+        (el) => el.setAttribute("content", description),
+      );
     }
-  }, [title, description]);
+
+    // Per-route Open Graph
+    upsertMeta(
+      'meta[property="og:title"]',
+      () => { const m = document.createElement("meta"); m.setAttribute("property", "og:title"); return m; },
+      (el) => el.setAttribute("content", fullTitle),
+    );
+    if (description) {
+      upsertMeta(
+        'meta[property="og:description"]',
+        () => { const m = document.createElement("meta"); m.setAttribute("property", "og:description"); return m; },
+        (el) => el.setAttribute("content", description),
+      );
+    }
+    upsertMeta(
+      'meta[property="og:url"]',
+      () => { const m = document.createElement("meta"); m.setAttribute("property", "og:url"); return m; },
+      (el) => el.setAttribute("content", url),
+    );
+    upsertMeta(
+      'meta[name="twitter:title"]',
+      () => { const m = document.createElement("meta"); m.setAttribute("name", "twitter:title"); return m; },
+      (el) => el.setAttribute("content", fullTitle),
+    );
+    if (description) {
+      upsertMeta(
+        'meta[name="twitter:description"]',
+        () => { const m = document.createElement("meta"); m.setAttribute("name", "twitter:description"); return m; },
+        (el) => el.setAttribute("content", description),
+      );
+    }
+
+    // Self-referencing canonical
+    let link = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement("link");
+      link.setAttribute("rel", "canonical");
+      document.head.appendChild(link);
+    }
+    link.setAttribute("href", url);
+  }, [title, description, loc.pathname]);
 
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>} className="min-h-screen flex flex-col bg-background">
