@@ -56,6 +56,45 @@ export type Database = {
         }
         Relationships: []
       }
+      sun_wheel_spins: {
+        Row: {
+          claimed_at: string | null
+          code: string
+          created_at: string
+          expires_at: string
+          id: string
+          ip: string | null
+          phone: string
+          prize_key: string
+          prize_label: string
+          status: Database["public"]["Enums"]["sun_wheel_status"]
+        }
+        Insert: {
+          claimed_at?: string | null
+          code: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          ip?: string | null
+          phone: string
+          prize_key: string
+          prize_label: string
+          status?: Database["public"]["Enums"]["sun_wheel_status"]
+        }
+        Update: {
+          claimed_at?: string | null
+          code?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          ip?: string | null
+          phone?: string
+          prize_key?: string
+          prize_label?: string
+          status?: Database["public"]["Enums"]["sun_wheel_status"]
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -93,6 +132,7 @@ export type Database = {
     Enums: {
       app_role: "admin" | "user"
       lead_status: "new" | "contacted" | "quoted" | "won" | "lost"
+      sun_wheel_status: "pending" | "claimed" | "expired"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -222,6 +262,7 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "user"],
       lead_status: ["new", "contacted", "quoted", "won", "lost"],
+      sun_wheel_status: ["pending", "claimed", "expired"],
     },
   },
 } as const
