@@ -31,6 +31,10 @@ const NAV: NavGroup[] = [
     to: "/calculators",
   },
   {
+    label: "Projects",
+    to: "/projects",
+  },
+  {
     label: "Energy Solutions",
     items: [
       { label: "Better Solar Panels", to: "/solar-panels" },

@@ -32,6 +32,7 @@ const cols = [
       { label: "Contact Us", to: "/contact" },
       { label: "Talk to an Expert", to: "/talk-to-expert" },
       { label: "Solar Calculators", to: "/calculators" },
+      { label: "Our Projects", to: "/projects" },
     ],
   },
   {
