@@ -16,6 +16,17 @@ import WhyBigTechSolar from "./pages/WhyBigTechSolar.tsx";
 import TalkToExpert from "./pages/TalkToExpert.tsx";
 import Calculators from "./pages/Calculators.tsx";
 import { IMG } from "@/lib/images";
+import Areas from "./pages/Areas.tsx";
+import SolarDhaLahore from "./pages/areas/SolarDhaLahore.tsx";
+import SolarGulbergLahore from "./pages/areas/SolarGulbergLahore.tsx";
+import SolarJoharTownLahore from "./pages/areas/SolarJoharTownLahore.tsx";
+import SolarBahriaTownLahore from "./pages/areas/SolarBahriaTownLahore.tsx";
+import SolarModelTownLahore from "./pages/areas/SolarModelTownLahore.tsx";
+import SolarAskariLahore from "./pages/areas/SolarAskariLahore.tsx";
+import SolarWapdaTownLahore from "./pages/areas/SolarWapdaTownLahore.tsx";
+import SolarGardenTownLahore from "./pages/areas/SolarGardenTownLahore.tsx";
+import SolarValenciaTownLahore from "./pages/areas/SolarValenciaTownLahore.tsx";
+import SolarLakeCityLahore from "./pages/areas/SolarLakeCityLahore.tsx";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +50,17 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/talk-to-expert" element={<TalkToExpert />} />
           <Route path="/calculators" element={<Calculators />} />
+          <Route path="/areas" element={<Areas />} />
+          <Route path="/solar-dha-lahore" element={<SolarDhaLahore />} />
+          <Route path="/solar-gulberg-lahore" element={<SolarGulbergLahore />} />
+          <Route path="/solar-johar-town-lahore" element={<SolarJoharTownLahore />} />
+          <Route path="/solar-bahria-town-lahore" element={<SolarBahriaTownLahore />} />
+          <Route path="/solar-model-town-lahore" element={<SolarModelTownLahore />} />
+          <Route path="/solar-askari-lahore" element={<SolarAskariLahore />} />
+          <Route path="/solar-wapda-town-lahore" element={<SolarWapdaTownLahore />} />
+          <Route path="/solar-garden-town-lahore" element={<SolarGardenTownLahore />} />
+          <Route path="/solar-valencia-town-lahore" element={<SolarValenciaTownLahore />} />
+          <Route path="/solar-lake-city-lahore" element={<SolarLakeCityLahore />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
