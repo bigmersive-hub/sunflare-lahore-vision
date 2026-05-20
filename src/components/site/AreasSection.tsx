@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { AREAS } from "@/data/areas";
-import lahoreMap from "@/assets/areas/lahore-map.jpg";
+import { InteractiveLahoreMap } from "./InteractiveLahoreMap";
 
 export function AreasSection() {
   return (
@@ -14,8 +14,8 @@ export function AreasSection() {
           subtitle="From DHA to Lake City — pick your neighbourhood for local pricing, load shedding info and project galleries."
         />
         <div className="mt-12 grid lg:grid-cols-5 gap-8 items-center">
-          <div className="reveal lg:col-span-2 rounded-2xl overflow-hidden shadow-card border border-border">
-            <img src={lahoreMap} alt="Stylized illustrated map of Lahore showing Big Tech Solar service areas" loading="lazy" className="w-full h-auto" />
+          <div className="reveal lg:col-span-2">
+            <InteractiveLahoreMap />
           </div>
           <div className="lg:col-span-3">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 reveal">

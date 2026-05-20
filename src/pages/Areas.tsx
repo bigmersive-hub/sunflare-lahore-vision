@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CTASection } from "@/components/site/CTASection";
 import { AREAS } from "@/data/areas";
 import { IMG } from "@/lib/images";
-import lahoreMap from "@/assets/areas/lahore-map.jpg";
+import { InteractiveLahoreMap } from "@/components/site/InteractiveLahoreMap";
 
 const Areas = () => {
   return (
@@ -22,12 +22,10 @@ const Areas = () => {
 
       <section className="section-pad bg-background">
         <div className="container-bts">
-          <div className="reveal max-w-3xl mx-auto text-center mb-12">
-            <div className="rounded-2xl overflow-hidden shadow-card border border-border mb-8">
-              <img src={lahoreMap} alt="Stylized map of Lahore showing neighbourhoods served by Big Tech Solar" loading="lazy" className="w-full h-auto" />
-            </div>
-            <p className="text-solar-text-muted text-lg">
-              Pick your neighbourhood for area-specific pricing, load shedding data and recent installations.
+          <div className="reveal max-w-3xl mx-auto mb-12">
+            <InteractiveLahoreMap className="mb-6" />
+            <p className="text-solar-text-muted text-lg text-center">
+              Tap a pin on the map or pick your neighbourhood below for area-specific pricing, load shedding data and recent installations.
             </p>
           </div>
 
