@@ -27,6 +27,7 @@ import SolarWapdaTownLahore from "./pages/areas/SolarWapdaTownLahore.tsx";
 import SolarGardenTownLahore from "./pages/areas/SolarGardenTownLahore.tsx";
 import SolarValenciaTownLahore from "./pages/areas/SolarValenciaTownLahore.tsx";
 import SolarLakeCityLahore from "./pages/areas/SolarLakeCityLahore.tsx";
+import Projects from "./pages/Projects.tsx";
 
 const queryClient = new QueryClient();
 
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/talk-to-expert" element={<TalkToExpert />} />
           <Route path="/calculators" element={<Calculators />} />
           <Route path="/areas" element={<Areas />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/solar-dha-lahore" element={<SolarDhaLahore />} />
           <Route path="/solar-gulberg-lahore" element={<SolarGulbergLahore />} />
           <Route path="/solar-johar-town-lahore" element={<SolarJoharTownLahore />} />

@@ -23,7 +23,7 @@ const Projects = () => {
     [filter]
   );
 
-  const waUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+  const waUrl = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
     "Hi Big Tech Solar — I'd like to share my installation!"
   )}`;
 
