@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new.png";
 import { QuoteDialog } from "./QuoteDialog";
+import { AREAS } from "@/data/areas";
 
 type NavGroup = {
   label: string;
@@ -15,7 +16,11 @@ type NavGroup = {
 const NAV: NavGroup[] = [
   {
     label: "Residential Solar",
-    to: "/residential-solar",
+    items: [
+      { label: "Residential Overview", to: "/residential-solar" },
+      { label: "All Areas We Serve", to: "/areas" },
+      ...AREAS.map((a) => ({ label: a.name, to: `/${a.slug}` })),
+    ],
   },
   {
     label: "Commercial / Industrial",
@@ -190,7 +195,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
         <ChevronDown className="h-4 w-4 opacity-70 group-hover:translate-y-0.5 transition-transform" />
       </button>
       <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all min-w-[240px]">
-        <div className="bg-white rounded-xl shadow-elegant p-2 border border-border">
+        <div className="bg-white rounded-xl shadow-elegant p-2 border border-border max-h-[75vh] overflow-y-auto">
           {group.items.map((it) => (
             <NavLink
               key={it.to}

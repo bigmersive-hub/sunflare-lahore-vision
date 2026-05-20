@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { CONTACT, mailLink, telLink, whatsappLink } from "@/lib/contact";
+import { AREAS } from "@/data/areas";
 
 const cols = [
   {
@@ -33,6 +34,13 @@ const cols = [
       { label: "Solar Calculators", to: "/calculators" },
     ],
   },
+  {
+    title: "Areas We Serve",
+    links: [
+      { label: "All Areas", to: "/areas" },
+      ...AREAS.map((a) => ({ label: a.name, to: `/${a.slug}` })),
+    ],
+  },
 ];
 
 export function Footer() {
@@ -40,7 +48,7 @@ export function Footer() {
     <footer className="bg-solar-navy text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-mesh opacity-40 pointer-events-none" />
       <div className="container-bts relative section-pad">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
               <span className="bg-white rounded-full p-2">

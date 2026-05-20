@@ -9,6 +9,7 @@ import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { CTASection } from "@/components/site/CTASection";
 import { LeadForm } from "@/components/site/LeadForm";
 import { QuoteDialog } from "@/components/site/QuoteDialog";
+import { AreasSection } from "@/components/site/AreasSection";
 import { Button } from "@/components/ui/button";
 import { IMG } from "@/lib/images";
 
@@ -126,6 +127,8 @@ const Index = () => {
       />
 
       <GoogleReviews />
+
+      <AreasSection />
 
       <CTASection
         title="Ready to Make the Switch?"

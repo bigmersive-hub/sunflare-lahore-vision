@@ -10,6 +10,7 @@ interface SiteLayoutProps {
   children: React.ReactNode;
   title?: string;
   description?: string;
+  jsonLd?: object | object[];
 }
 
 const SITE_URL = "https://bigtechsolar.pk";
@@ -24,7 +25,7 @@ function upsertMeta(selector: string, create: () => HTMLElement, set: (el: HTMLE
   set(el);
 }
 
-export function SiteLayout({ children, title, description }: SiteLayoutProps) {
+export function SiteLayout({ children, title, description, jsonLd }: SiteLayoutProps) {
   const ref = useReveal();
   const loc = useLocation();
 
@@ -89,7 +90,21 @@ export function SiteLayout({ children, title, description }: SiteLayoutProps) {
       document.head.appendChild(link);
     }
     link.setAttribute("href", url);
-  }, [title, description, loc.pathname]);
+
+    // Per-route JSON-LD (e.g. LocalBusiness for area pages)
+    const existing = document.head.querySelectorAll('script[data-route-jsonld="true"]');
+    existing.forEach((n) => n.remove());
+    if (jsonLd) {
+      const blocks = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+      blocks.forEach((b) => {
+        const s = document.createElement("script");
+        s.setAttribute("type", "application/ld+json");
+        s.setAttribute("data-route-jsonld", "true");
+        s.text = JSON.stringify(b);
+        document.head.appendChild(s);
+      });
+    }
+  }, [title, description, jsonLd, loc.pathname]);
 
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>} className="min-h-screen flex flex-col bg-background">
