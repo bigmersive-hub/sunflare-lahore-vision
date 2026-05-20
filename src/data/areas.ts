@@ -35,14 +35,14 @@ export const AREAS: AreaData[] = [
     name: "DHA Lahore",
     shortName: "DHA",
     installations: 120,
-    avgSavingPkr: 42000,
+    avgSavingPkr: 88000,
     totalCapacity: "1.8 MW",
     loadSheddingHours: 4,
     whyParagraph:
       "DHA Lahore residents enjoy some of the city's best infrastructure — but even DHA faces 4+ hours of load shedding daily, and WAPDA bills in DHA regularly exceed Rs. 50,000/month for larger homes. With premium properties and high energy consumption from multiple ACs and large spaces, DHA homeowners see the fastest ROI on solar in all of Lahore. Big Tech Solar has completed 120+ installations across DHA Phase 1 through Phase 9.",
     testimonial: {
       quote:
-        "We have a 1 Kanal house in DHA Phase 5 with 4 ACs running. Our WAPDA bill was Rs. 85,000/month. After Big Tech Solar installed our 15kW hybrid system, we pay under Rs. 7,000. Best decision we ever made.",
+        "We have a 1 Kanal house in DHA Phase 5 with 4 ACs running. Our WAPDA bill was Rs. 1,15,000/month. After Big Tech Solar installed our 15kW hybrid system, we pay under Rs. 8,500. Best decision we ever made.",
       author: "Tariq Ahmed",
       location: "DHA Phase 5",
     },
@@ -64,14 +64,14 @@ export const AREAS: AreaData[] = [
     name: "Gulberg",
     shortName: "Gulberg",
     installations: 85,
-    avgSavingPkr: 35000,
+    avgSavingPkr: 70000,
     totalCapacity: "1.1 MW",
     loadSheddingHours: 6,
     whyParagraph:
       "Gulberg is Lahore's commercial and residential heart — and with 6+ hours of load shedding hitting both homes and businesses, solar is no longer optional. Whether it's your MM Alam Road restaurant, your Gulberg office, or your family home, Big Tech Solar has the right system. We've completed 85+ installations across Gulberg I, II, III, IV and V.",
     testimonial: {
       quote:
-        "My restaurant in Gulberg was spending Rs. 1,20,000/month on WAPDA and generators combined. Big Tech Solar's commercial system cut that to Rs. 12,000. The ROI was under 2 years.",
+        "My restaurant in Gulberg was spending Rs. 2,80,000/month on WAPDA and generators combined. Big Tech Solar's commercial system cut that to Rs. 18,000. The ROI was under 2 years.",
       author: "Asif Malik",
       location: "Gulberg II",
     },
@@ -93,14 +93,14 @@ export const AREAS: AreaData[] = [
     name: "Johar Town",
     shortName: "Johar Town",
     installations: 95,
-    avgSavingPkr: 28000,
+    avgSavingPkr: 65000,
     totalCapacity: "1.2 MW",
     loadSheddingHours: 8,
     whyParagraph:
-      "Johar Town families face up to 8 hours of daily load shedding — one of the highest in Lahore's major residential areas. With average bills of Rs. 25,000–40,000/month and long outages, solar with battery backup isn't just a saving — it's a necessity. Big Tech Solar is the most installed solar company in Johar Town with 95+ completed projects across all blocks.",
+      "Johar Town families face up to 8 hours of daily load shedding — one of the highest in Lahore's major residential areas. With average bills of Rs. 65,000–1,10,000/month and long outages, solar with battery backup isn't just a saving — it's a necessity. Big Tech Solar is the most installed solar company in Johar Town with 95+ completed projects across all blocks.",
     testimonial: {
       quote:
-        "We were dealing with 8–10 hours of loadshedding in Johar Town Block E. After the 10kWh battery system, we don't even notice when WAPDA goes. Our bill dropped from Rs. 38,000 to Rs. 3,200.",
+        "We were dealing with 8–10 hours of loadshedding in Johar Town Block E. After the 10kWh battery system, we don't even notice when WAPDA goes. Our bill dropped from Rs. 85,000 to Rs. 6,500.",
       author: "Usman Raza",
       location: "Johar Town Block E",
     },
