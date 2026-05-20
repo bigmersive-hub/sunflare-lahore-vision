@@ -12,7 +12,7 @@ interface SiteLayoutProps {
   description?: string;
 }
 
-const SITE_URL = "https://bigtechsolar.lovable.app";
+const SITE_URL = "https://bigtechsolar.pk";
 const BRAND = "Big Tech Solar";
 
 function upsertMeta(selector: string, create: () => HTMLElement, set: (el: HTMLElement) => void) {
