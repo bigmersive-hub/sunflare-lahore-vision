@@ -1,7 +1,6 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
-import { writeFileSync } from "fs";
+import { writeFileSync, readFileSync } from "fs";
 import { resolve } from "path";
-import { AREAS } from "../src/data/areas";
 
 const BASE_URL = "https://bigtechsolar.pk";
 
@@ -27,8 +26,12 @@ const staticEntries: SitemapEntry[] = [
   { path: "/areas", changefreq: "monthly", priority: "0.9" },
 ];
 
-const areaEntries: SitemapEntry[] = AREAS.map((a) => ({
-  path: `/${a.slug}`,
+// Parse area slugs from src/data/areas.ts without importing it (it pulls in image assets).
+const areasSrc = readFileSync(resolve("src/data/areas.ts"), "utf8");
+const slugs = Array.from(areasSrc.matchAll(/slug:\s*["']([^"']+)["']/g)).map((m) => m[1]);
+
+const areaEntries: SitemapEntry[] = slugs.map((slug) => ({
+  path: `/${slug}`,
   changefreq: "monthly",
   priority: "0.9",
 }));
