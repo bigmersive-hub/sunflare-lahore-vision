@@ -1,3 +1,13 @@
+import dhaImg from "@/assets/projects/dha-phase-5.jpg";
+import gulbergImg from "@/assets/projects/gulberg-iii.jpg";
+import joharImg from "@/assets/projects/johar-town.jpg";
+import bahriaImg from "@/assets/projects/bahria-town.jpg";
+import modelImg from "@/assets/projects/model-town.jpg";
+import kotLakhpatImg from "@/assets/projects/kot-lakhpat.jpg";
+import wapdaImg from "@/assets/projects/wapda-town.jpg";
+import gardenImg from "@/assets/projects/garden-town.jpg";
+import askariImg from "@/assets/projects/askari-10.jpg";
+
 export type ProjectBadge = "HYBRID" | "NET METERING" | "OFF-GRID" | "COMMERCIAL";
 export type ProjectCategory = "Residential" | "Commercial" | "Hybrid" | "Net Metering" | "Off-Grid";
 
@@ -14,6 +24,7 @@ export interface Project {
   afterPkr: number;
   installed: string;            // "March 2025"
   categories: ProjectCategory[];
+  image: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -30,6 +41,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 6500,
     installed: "March 2025",
     categories: ["Residential", "Hybrid"],
+    image: dhaImg,
   },
   {
     id: "gulberg-iii",
@@ -44,6 +56,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 0,
     installed: "January 2025",
     categories: ["Residential", "Net Metering"],
+    image: gulbergImg,
   },
   {
     id: "johar-town",
@@ -58,6 +71,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 8200,
     installed: "February 2025",
     categories: ["Residential", "Hybrid"],
+    image: joharImg,
   },
   {
     id: "bahria-town",
@@ -72,6 +86,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 4500,
     installed: "April 2025",
     categories: ["Residential", "Hybrid"],
+    image: bahriaImg,
   },
   {
     id: "model-town",
@@ -86,6 +101,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 0,
     installed: "December 2024",
     categories: ["Residential", "Net Metering"],
+    image: modelImg,
   },
   {
     id: "kot-lakhpat",
@@ -100,6 +116,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 38000,
     installed: "November 2024",
     categories: ["Commercial", "Net Metering"],
+    image: kotLakhpatImg,
   },
   {
     id: "wapda-town",
@@ -114,6 +131,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 5800,
     installed: "May 2025",
     categories: ["Residential", "Hybrid"],
+    image: wapdaImg,
   },
   {
     id: "garden-town",
@@ -128,6 +146,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 6400,
     installed: "April 2025",
     categories: ["Residential", "Hybrid"],
+    image: gardenImg,
   },
   {
     id: "askari-10",
@@ -142,6 +161,7 @@ export const PROJECTS: Project[] = [
     afterPkr: 0,
     installed: "March 2025",
     categories: ["Residential", "Off-Grid"],
+    image: askariImg,
   },
 ];
 
