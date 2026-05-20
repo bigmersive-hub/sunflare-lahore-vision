@@ -1,89 +1,116 @@
-# Neighbourhood Landing Pages for Lahore Areas
+# Sun Wheel — Spin to Win (Margin-Safe)
 
-Build 10 SEO-targeted area pages, a shared `/areas` hub, plus navbar/footer/homepage integration.
+A gamified lead-capture wheel for the Big Tech Solar homepage. No cash discounts — every prize is a free service or value-add that costs us time/inventory, not margin.
 
-## Architecture
+## Where it goes
+- New section on homepage, placed **between the WAPDA Waste Counter and the Services grid** (top-of-page energy, before they scroll into product detail).
+- Also accessible as a small floating "🎁 Spin & Win" button (bottom-right, hidden on mobile keyboard open).
 
-- **10 individual route files** under `src/pages/areas/` (e.g. `SolarDhaLahore.tsx`), each importing a shared template component. Keeps URLs explicit in `App.tsx` per your choice.
-- **`src/components/areas/AreaPageTemplate.tsx`** — renders all 10 sections from a typed `AreaData` prop.
-- **`src/data/areas.ts`** — single source of truth: array of `AreaData` objects with all unique copy (name, slug, stats, paragraph, testimonial, FAQs, related areas, hero image, install images).
-- Each page file ≈ 15 lines: imports template + its data entry + the AI-generated images for that area.
+## The 8 prize slices
 
-## Sections (built once in template)
+| # | Prize | Probability | Real cost to us |
+|---|-------|------------|-----------------|
+| 1 | Free on-site energy audit & shading analysis | 25% | 1 surveyor visit |
+| 2 | Free first-year panel cleaning (4 visits) | 15% | ~Rs. 4,000 labor |
+| 3 | Free net-metering paperwork & NEPRA filing | 15% | Staff time only |
+| 4 | +1 year extended workmanship warranty | 12% | Negligible |
+| 5 | Free smart monitoring app + setup | 12% | One-time config |
+| 6 | Free surge protector (installed) | 10% | ~Rs. 3,500 part |
+| 7 | Free DB box upgrade & wiring check | 8% | ~Rs. 5,000 |
+| 8 | 🌟 GRAND: Free EV charger pre-wiring + audit + cleaning bundle | 3% | ~Rs. 8,000 total |
 
-1. Hero — uses existing `<Hero>` component with area-specific title/subtitle and dual CTA buttons.
-2. Local stats bar — reuse `<StatsBar>` with 4 area-specific stats.
-3. Why solar in [Area] — 2-col with checkmark bullets; right side = AI image #1.
-4. Load shedding alert box — amber/orange band, dark CTA to `/calculators`.
-5. Recommended systems — 3 package cards (Starter / Popular / Premium); "Popular" card has orange border and `MOST POPULAR IN [AREA]` badge. Package data is identical across areas (per spec).
-6. Local installations — 3 project cards using AI-generated install photos (images #2, #3, #4 per area). "View All [Area] Projects" link points to a `/contact?area=...` anchor for now (no Projects page exists).
-7. LESCO net metering — 2-col with icon list; left = AI image #5.
-8. Testimonial — large white card, area-specific quote.
-9. FAQ accordion — reuse shadcn `Accordion`, 5 area-specific Q&A.
-10. CTA section — dark navy with inline 3-field mini form (Name / Phone / Best time to call) submitting to the existing `submit-lead` edge function, tagged with `source: "area-page"` and `area: "[Area Name]"`. Below: green WhatsApp button with pre-filled area-specific message.
+All prizes valid only on a confirmed solar installation booked within 60 days.
 
-Bottom of page: **"Also serving nearby areas:"** 3 related-area links from the data file.
+## User flow
 
-## SEO per page
+```text
+[Spin & Win button]
+      ↓
+[Modal opens]
+  "Enter your WhatsApp number to spin"
+  [+92 ___ _______]  [SPIN →]
+      ↓
+[Validate: phone format + check DB for prior spin]
+      ↓
+   ┌──already spun?──→ "You've already claimed [prize]. Tap to resume on WhatsApp →"
+   │
+   └──new number──→ [Wheel animates 3s, lands on weighted slice]
+                          ↓
+                    [Prize reveal + confetti]
+                    "You won: Free Energy Audit 🎉"
+                    "Code: SUN-A4F9K2"
+                          ↓
+                    [Big green button: "Claim on WhatsApp →"]
+                          ↓
+                    Opens wa.me/<biz>?text=Hi! I won "Free Energy Audit" 
+                    on the Sun Wheel. My code is SUN-A4F9K2. 
+                    My WhatsApp: +92xxx. Please book my consultation.
+```
 
-- `<title>`: `Solar Installation in [Area] Lahore | Big Tech Solar`
-- Meta description: per spec, ≤160 chars
-- H1: `Solar Installation in [Area], Lahore`
-- LocalBusiness JSON-LD with `areaServed: "[Area], Lahore"` injected via the existing `SiteLayout` head-management pattern (extend it to accept an optional `jsonLd` prop).
-- All 10 URLs added to `public/sitemap.xml`.
-- `/areas` added to sitemap as well.
+## Anti-abuse
+- **One spin per phone number, ever** — enforced server-side via unique constraint on `phone`.
+- Phone must be valid Pakistani mobile format (`+92 3XX XXXXXXX`).
+- Rate limit: max 5 spin attempts per IP per hour (prevents automated probing).
+- Prize code = 8-char alphanumeric, stored in DB, marked `claimed` when staff confirms in the admin view.
 
-## Navigation & linking
+## Admin side (lightweight)
+- Add `sun_wheel_spins` to the existing admin dashboard.
+- Columns: date, phone, prize won, code, status (pending / claimed / expired), linked lead.
+- Admin can mark a code as "claimed" or "expired" (60-day auto-expiry).
+- Each spin also auto-creates/updates a row in `leads` (source_page = `sun-wheel`) so it flows into your existing pipeline.
 
-1. **Navbar** — replace the existing `Residential Solar` direct link with a dropdown containing:
-   - "Residential Solar Overview" → `/residential-solar`
-   - Divider, then "Areas We Serve" header
-   - All 10 area links
-2. **`/areas` page** — grid of 10 cards (area name, install count, avg saving, "View Solar Options →" button), matching site card style.
-3. **Homepage** — new "Areas We Serve" section between existing sections: AI-generated stylized Lahore map illustration at top, 10 area pill-buttons in a grid below.
-4. **Footer** — add a 5th column "Areas We Serve" linking to all 10 pages (mobile: collapses gracefully — footer grid already uses `md:grid-cols-2 lg:grid-cols-5`, will bump to `lg:grid-cols-6`).
-5. **Related-area links** at bottom of every area page (3 nearest neighbours, hand-curated in data file).
+## Visual design
+- Circular SVG wheel, 8 segments, alternating navy `#0A1628` and orange `#FF6B2C`.
+- Sun-ray pointer at top, gold tip.
+- Spin button styled like existing primary CTAs.
+- Confetti burst on win (canvas-confetti, ~6KB).
+- Sound off by default, small mute toggle.
+- Section background: same dark navy band as WAPDA counter for visual rhythm.
 
-## Images (AI-generated via imagegen)
+## Technical details
 
-Generated to `src/assets/areas/` once, reused across pages:
-- 1 stylized Lahore map illustration for homepage (`lahore-map.jpg`)
-- Per area (10 areas × 5 = 50 images): 1 hero/why-solar lifestyle shot, 3 installation shots, 1 LESCO/grid shot. Prompts will reference Lahore Pakistan residential context (rooftop solar on Pakistani-style homes, palm trees, local architecture).
-- All `1280x720` JPGs to keep bundle size reasonable.
+**New table: `sun_wheel_spins`**
+- `id` uuid PK
+- `phone` text UNIQUE NOT NULL (enforces one-spin rule)
+- `prize_key` text (e.g. `energy_audit`)
+- `prize_label` text
+- `code` text UNIQUE
+- `status` enum: `pending` | `claimed` | `expired`
+- `ip` text (for rate limiting)
+- `lead_id` uuid (FK soft link to `leads`)
+- `created_at`, `claimed_at`, `expires_at`
 
-## Mobile
+**RLS:** anon can INSERT (with phone+IP rate-limit check via edge function), only admins can SELECT/UPDATE.
 
-- Template uses Tailwind responsive classes throughout: single-column stack <md, stats bar uses `overflow-x-auto` on mobile, package cards stack, mini-form stacks with full-width button.
-- Hero `text-3xl md:text-5xl` (≥30px on mobile, satisfies ≥28px requirement).
-- Existing `<WhatsAppFAB>` already always-visible.
+**Edge function: `sun-wheel-spin`**
+- Validates phone format
+- Checks IP rate limit (last hour)
+- Checks if phone already spun → returns existing prize
+- Picks weighted random slice server-side (never trust client)
+- Generates unique code
+- Inserts spin row + upserts lead row
+- Returns `{ prize, code, segmentIndex }` so the wheel animates to land on the correct slice
 
-## Files created/edited
+**Files to create**
+- `supabase/functions/sun-wheel-spin/index.ts`
+- `src/components/site/SunWheel/Wheel.tsx` (SVG wheel + spin animation)
+- `src/components/site/SunWheel/SpinModal.tsx` (phone entry → spin → reveal)
+- `src/components/site/SunWheel/SunWheelSection.tsx` (homepage band)
+- `src/components/site/SunWheel/FloatingSpinButton.tsx`
+- `src/data/sunWheelPrizes.ts` (prize config — single source of truth, also used by edge function via shared constants)
 
-**New:**
-- `src/data/areas.ts`
-- `src/components/areas/AreaPageTemplate.tsx`
-- `src/components/areas/AreaPackageCards.tsx`
-- `src/components/areas/AreaMiniLeadForm.tsx`
-- `src/components/site/AreasSection.tsx` (homepage block)
-- `src/pages/Areas.tsx` (hub)
-- `src/pages/areas/SolarDhaLahore.tsx` … `SolarLakeCityLahore.tsx` (10 files)
-- `src/assets/areas/*.jpg` (~51 images)
+**Files to edit**
+- `src/pages/Index.tsx` — insert `<SunWheelSection />` between WAPDA counter and Services
+- `src/App.tsx` — mount `<FloatingSpinButton />` globally
+- Admin dashboard page — add Sun Wheel tab
 
-**Edited:**
-- `src/App.tsx` — 11 new routes
-- `src/components/site/Navbar.tsx` — Residential Solar becomes dropdown
-- `src/components/site/Footer.tsx` — add Areas We Serve column
-- `src/pages/Index.tsx` — insert `<AreasSection>`
-- `src/components/site/SiteLayout.tsx` — accept optional `jsonLd` prop
-- `public/sitemap.xml` — add 11 URLs
-- `supabase/functions/submit-lead/index.ts` — accept optional `area` field (if not already accepted)
+**Migration**
+- Create `sun_wheel_spins` table + `spin_status` enum + RLS policies + index on `phone`.
 
-## Out of scope
+## What this gets you
+- **Every spin = a verified WhatsApp lead** in your existing pipeline.
+- **Zero margin erosion** — worst case prize costs ~Rs. 8,000 on a system that nets you 6-figures.
+- **High perceived value** — "Free energy audit + cleaning + monitoring" sounds bigger than "5% off".
+- **Built-in scarcity** — "one spin per number, ever" + 60-day expiry pushes booking urgency.
 
-- Building a real Projects/portfolio page (the "View All [Area] Projects" link will route to `/contact` with a prefilled message until a real one exists).
-- Backend changes beyond a single optional `area` field on the existing lead function.
-- No changes to existing pages' copy, calculators, chat widget, or design system tokens.
-
-## Image generation note
-
-Generating ~51 area-context images will take a few minutes and will use image-generation credits. If you'd prefer to ship faster with **5 reusable shared images** (one set used across all 10 areas) instead of unique per-area imagery, say the word — I'll adjust.
+Ready to build when you approve.
