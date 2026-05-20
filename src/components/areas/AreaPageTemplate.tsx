@@ -144,14 +144,22 @@ export function AreaPageTemplate({ area }: { area: AreaData }) {
       </div>
 
       {/* 2. LOCAL STATS BAR */}
-      <StatsBar
-        stats={[
-          { value: area.installations, suffix: "+", label: `Installations in ${area.shortName}` },
-          { value: area.avgSavingPkr, label: "Avg Monthly Saving (PKR)" },
-          { value: parseFloat(area.totalCapacity), suffix: area.totalCapacity.replace(/[\d.\s]/g, " ").trim() ? ` ${area.totalCapacity.split(" ")[1]}` : "", label: "Total Capacity Installed" },
-          { value: area.loadSheddingHours, suffix: " hrs", label: "Avg Daily Load Shedding" },
-        ]}
-      />
+      {(() => {
+        const cap = area.totalCapacity.trim().split(/\s+/);
+        const capNum = parseFloat(cap[0]);
+        const capUnit = cap[1] || "kW";
+        const capValue = capUnit.toUpperCase() === "MW" ? Math.round(capNum * 1000) : Math.round(capNum);
+        return (
+          <StatsBar
+            stats={[
+              { value: area.installations, suffix: "+", label: `Installations in ${area.shortName}` },
+              { value: area.avgSavingPkr, label: "Avg Monthly Saving (PKR)" },
+              { value: capValue, suffix: " kW", label: "Total Capacity Installed" },
+              { value: area.loadSheddingHours, suffix: " hrs", label: "Avg Daily Load Shedding" },
+            ]}
+          />
+        );
+      })()}
 
       {/* 3. WHY SOLAR IN AREA */}
       <section className="section-pad bg-background">
