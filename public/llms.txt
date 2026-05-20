@@ -1,0 +1,21 @@
+# Big Tech Solar
+
+> Lahore's premier solar installation company — premium rooftop solar, LiFePO4 battery storage, AEDB-certified installs and LESCO net metering. 500+ installations across Lahore.
+
+## Pages
+
+- [Home](/): Overview of Big Tech Solar — services, vision, and why Lahore homes choose us.
+- [Residential Solar](/residential-solar): Custom rooftop solar for Lahore homes — sizing, pricing, payback, FAQs.
+- [Commercial & Industrial Solar](/commercial-industrial-solar): Turnkey 25kW–5MW EPC for factories, mills, warehouses and offices.
+- [Solar Panels](/solar-panels): Tier-1 Mono PERC and bifacial panels we install — Jinko, Longi, JA Solar, Canadian Solar.
+- [Battery Storage](/battery-storage): LiFePO4 lithium battery systems — Dyness, Pylontech, BYD, Huawei, Sungrow.
+- [Calculators](/calculators): System size & ROI, battery backup duration, and generator vs solar calculators in PKR.
+- [About](/about): Founder story and company values.
+- [Why Big Tech Solar](/why-big-tech-solar): Six reasons Lahore homeowners trust us — honest advice, Tier-1 hardware, certified crews.
+- [Talk to an Expert](/talk-to-expert): Free, no-obligation consultation by call, WhatsApp or email.
+- [Contact](/contact): Phone, WhatsApp, email and office address.
+
+## Optional
+
+- [How Solar Works](/how-solar-works): The science of solar, simplified.
+- [Installation Process](/installation-process): What to expect from first call to system go-live.

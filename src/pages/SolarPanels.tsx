@@ -206,8 +206,8 @@ const FAQS = [
 export default function SolarPanels() {
   return (
     <SiteLayout
-      title="Better Solar Panels for Lahore | Tier-1 Mono & Bifacial | Big Tech Solar"
-      description="Premium Tier-1 Mono PERC and bifacial solar panels engineered for Lahore's heat, dust and monsoon. Jinko, Longi, JA Solar — backed by 25-year performance warranty."
+      title="Tier-1 Solar Panels in Lahore"
+      description="Tier-1 Mono PERC & bifacial solar panels for Lahore — Jinko, Longi, JA Solar. Built for 50°C heat, dust & monsoon. 25-year performance warranty."
     >
       <PageHero
         eyebrow="Premium Hardware"

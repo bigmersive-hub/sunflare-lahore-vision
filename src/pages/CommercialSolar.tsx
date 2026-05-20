@@ -139,8 +139,8 @@ const FAQS = [
 export default function CommercialSolar() {
   return (
     <SiteLayout
-      title="Commercial & Industrial Solar in Lahore | Big Tech Solar"
-      description="Turnkey commercial and industrial solar EPC for Lahore factories, mills, warehouses and offices. 25kW to 5MW systems with 2.5–4 year payback. Free energy audit and proposal."
+      title="Commercial & Industrial Solar in Lahore"
+      description="Turnkey commercial & industrial solar EPC for Lahore — 25kW to 5MW systems, 2.5–4 yr payback. Free energy audit & proposal."
     >
       <PageHero
         eyebrow="For Factories, Offices & Industry"

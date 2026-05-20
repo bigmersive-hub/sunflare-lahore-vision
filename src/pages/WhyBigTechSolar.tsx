@@ -81,7 +81,7 @@ const COMPARISON = [
 export default function WhyBigTechSolar() {
   return (
     <SiteLayout
-      title="Why Big Tech Solar — Lahore's Most Trusted Solar Company"
+      title="Why Big Tech Solar — Lahore's Most Trusted"
       description="Six reasons Lahore homeowners choose Big Tech Solar: honest advice, Tier-1 hardware, certified installs, lifetime support. 500+ installations, 5.0★ on Google."
     >
       <PageHero

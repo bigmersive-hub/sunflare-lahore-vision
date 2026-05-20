@@ -298,8 +298,8 @@ const FAQS = [
 export default function BatteryStorage() {
   return (
     <SiteLayout
-      title="Solar Battery Storage in Lahore | LiFePO4 Lithium Batteries | Big Tech Solar"
-      description="Premium LiFePO4 lithium batteries for Lahore homes and businesses — Dyness, Pylontech, BYD, Huawei, Sungrow. End load shedding silently. 10-year warranty, 6,000+ cycles."
+      title="LiFePO4 Battery Storage in Lahore"
+      description="LiFePO4 lithium battery storage for Lahore homes & businesses — Dyness, Pylontech, BYD, Huawei, Sungrow. End load shedding silently. 10-year warranty."
     >
       <PageHero
         eyebrow="Beat Load Shedding"
