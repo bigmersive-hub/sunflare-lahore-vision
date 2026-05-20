@@ -12,9 +12,15 @@ export function ProjectCard({ p }: { p: Project }) {
 
   return (
     <article className="group rounded-2xl overflow-hidden bg-white border border-border shadow-card hover:-translate-y-1 hover:shadow-elegant transition-all duration-300 flex flex-col">
-      {/* Image placeholder */}
-      <div className="relative aspect-[4/3] bg-solar-gray flex items-center justify-center overflow-hidden">
-        <Sun className="h-14 w-14 text-solar-orange/40 group-hover:scale-110 transition-transform duration-500" aria-hidden />
+      <div className="relative aspect-[4/3] bg-solar-gray overflow-hidden">
+        <img
+          src={p.image}
+          alt={`Big Tech Solar installation in ${p.area}, Lahore`}
+          loading="lazy"
+          width={1280}
+          height={960}
+          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
         <span className="absolute top-3 left-3 inline-flex items-center rounded-md bg-solar-orange text-white text-[11px] font-bold tracking-wider px-2.5 py-1 shadow-md">
           {p.badge}
         </span>
