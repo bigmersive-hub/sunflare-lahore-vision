@@ -1,70 +1,53 @@
 ## Goal
 
-Merge **ROI & Payback** and **System Size** into a single detailed calculator called **"System Size & ROI"**. Replace bill-only inputs with appliance-by-appliance selection (same UX as Backup Duration) plus daily usage hours, then recommend a **hybrid** system from **6 kW upwards** with full ROI breakdown.
+Align the site's SEO metadata with the verified Search Console property (`bigtechsolar.pk`) and submit the sitemap so Google can index every public route.
 
-## Tabs after change
+## Why this matters
 
-1. System Size & ROI (new merged, default)
-2. Backup Duration
-3. Generator vs Solar
+Right now every canonical, `og:url`, sitemap entry, and JSON-LD URL points at `https://bigtechsolar.lovable.app`. Google has only verified `https://bigtechsolar.pk`, so:
 
-ROI tab and System Size tab disappear.
+- It can't attribute search performance from the canonical URLs to the verified property.
+- Submitting `lovable.app/sitemap.xml` inside the `bigtechsolar.pk` property would be rejected (cross-property sitemap).
+- Social previews and rich results would point users away from your real domain.
 
-## New calculator UX
+## Changes
 
-**Section 1 — Property**
-- Property type: Home / Office / Factory / Commercial Plaza
-- Average daily sun hours (default 5, hidden behind "Advanced")
-- Roof shading: None / Some / Heavy
+### 1. Switch the canonical domain to `bigtechsolar.pk`
 
-**Section 2 — Appliances** (same +/- pattern as Backup)
-- Reuse `APPLIANCES` list from `src/lib/calculators.ts`
-- For each appliance row: qty (+/-) **and** "hours/day" input (default per appliance, e.g. fan 10h, LED 6h, fridge 24h, AC 6h, pump 1h, iron 0.5h, microwave 0.3h, TV 4h)
-- Live tile showing **Total Connected Load (W)** and **Estimated Daily Usage (kWh)**
+- `src/components/site/SiteLayout.tsx` — change `SITE_URL` constant from `https://bigtechsolar.lovable.app` to `https://bigtechsolar.pk`. This automatically updates per-route canonical, `og:url`, and `twitter:url` tags on every page.
+- `index.html` — update absolute URLs in `og:image`, `og:url`, `twitter:image`, and the `LocalBusiness` JSON-LD `image` + `url` fields to use `bigtechsolar.pk`.
 
-**Section 3 — Optional override**
-- "Or enter your monthly bill (PKR)" — if filled, calculator uses max(applianceKWh, billKWh) so users without full appliance lists still get a result.
+### 2. Regenerate the sitemap on the real domain
 
-**Gate** → unlock results.
+- `public/sitemap.xml` — replace all `<loc>` entries to use `https://bigtechsolar.pk/...` (same 12 routes, just new host).
+- `public/robots.txt` — update the `Sitemap:` directive to `https://bigtechsolar.pk/sitemap.xml`.
+- `public/llms.txt` — links are relative, no change needed.
 
-**Results (hybrid only, min 6 kW)**
-- Recommended Hybrid System: **max(6, computedKw)** kW (highlight tile)
-- Daily / Monthly units generated
-- Panels (count, watt)
-- Hybrid Inverter size (kW)
-- Recommended Battery Bank (kWh) — sized to cover ~4 hrs of essential load
-- Roof area (sqft)
-- Estimated System Cost (PKR) — uses `hybridCostPerKw` + battery cost
-- Monthly Savings (PKR)
-- Payback Period (years)
-- 25-Year Net Savings (PKR)
-- Lifetime ROI (%)
-- Small note: "Hybrid systems include battery backup and net-metering capability."
+### 3. Submit the sitemap to Google Search Console
 
-## Files
+Once the changes are published and `bigtechsolar.pk` serves the updated `sitemap.xml`, submit it via the connected Search Console:
 
-**Edit `src/lib/calculators.ts`**
-- Add `defaultHoursPerDay` to each appliance in `APPLIANCES`
-- Add new `calcSystemAndRoi({ loads, hoursByAppliance, propertyType, shading, monthlyBillPkr?, peakSunHours? })` returning a combined result (kW, panels, inverter, battery, roof, cost, monthlySavings, payback, lifetimeSavings, dailyKwh, monthlyUnits)
-- Add `batteryCostPerKwh` constant (PKR ~90,000) and use for hybrid cost
-- Enforce `recommendedKw = max(6, computed)`
-- Keep old `calcRoi` / `calcSize` exports temporarily unused (or remove since only this page consumes them)
+```
+PUT /webmasters/v3/sites/https%3A%2F%2Fbigtechsolar.pk%2F/sitemaps/https%3A%2F%2Fbigtechsolar.pk%2Fsitemap.xml
+```
 
-**Create `src/components/calculators/SystemRoiCalculator.tsx`**
-- New merged component using appliance grid + hours inputs + property/shading/bill fields
-- Gate + full results grid (8–10 ResultTiles)
+I'll run this through the Google Search Console connector after you publish.
 
-**Edit `src/pages/Calculators.tsx`**
-- Replace `roi` and `size` tabs with single `system` tab
-- Update `TABS` array (3 entries), default tab `system`
-- Remove imports of `RoiCalculator` and `SystemSizeCalculator`
-- Update SEO title/description to mention "System Size, ROI & Payback"
+### 4. Mark the GSC finding fixed
 
-**Delete**
-- `src/components/calculators/RoiCalculator.tsx`
-- `src/components/calculators/SystemSizeCalculator.tsx`
+After submission succeeds, mark `gsc:gsc` fixed in the SEO panel.
 
-## Out of scope
-- Backup and Gen-vs-Solar calculators stay unchanged
-- No backend/lead-flow changes
-- No design system / token changes
+## Prerequisites
+
+- `bigtechsolar.pk` is connected as a custom domain on this Lovable project and is currently `Active` (serving the published app). If it isn't connected yet, do that first under **Project Settings → Domains**, otherwise the new canonical URLs and sitemap won't actually resolve.
+- The Google Search Console connector is linked to this project so I can call the submit API on your behalf. If it isn't, I'll trigger the connect flow before step 3.
+
+## What I won't change
+
+- No content, layout, or copy changes.
+- Lovable preview URL keeps working — only the canonical / advertised URL changes.
+- Nothing in the calculators, game, or backend logic.
+
+## Open question
+
+Should the staging URL (`bigtechsolar.lovable.app`) be set to `noindex` so it doesn't compete with `bigtechsolar.pk` in search results? Recommended yes, but it requires a small per-route head check (only add `<meta robots="noindex">` when `window.location.hostname` is the lovable.app preview). Tell me if you want that included.
