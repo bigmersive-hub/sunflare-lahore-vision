@@ -10,6 +10,7 @@ import { CTASection } from "@/components/site/CTASection";
 import { LeadForm } from "@/components/site/LeadForm";
 import { QuoteDialog } from "@/components/site/QuoteDialog";
 import { AreasSection } from "@/components/site/AreasSection";
+import { WapdaWasteCounter } from "@/components/site/WapdaWasteCounter";
 import { Button } from "@/components/ui/button";
 import { IMG } from "@/lib/images";
 
@@ -45,6 +46,8 @@ const Index = () => {
         primaryCta={{ label: "Get Started", onClick: () => setQuoteOpen(true) }}
         secondaryCta={{ label: "Learn More", href: "#vision" }}
       />
+
+      <WapdaWasteCounter />
 
       {/* Vision */}
       <section id="vision" className="section-pad bg-background">
