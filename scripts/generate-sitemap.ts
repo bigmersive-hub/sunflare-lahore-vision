@@ -24,6 +24,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/talk-to-expert", changefreq: "monthly", priority: "0.8" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
   { path: "/areas", changefreq: "monthly", priority: "0.9" },
+  { path: "/projects", changefreq: "monthly", priority: "0.8" },
 ];
 
 // Parse area slugs from src/data/areas.ts without importing it (it pulls in image assets).

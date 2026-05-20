@@ -11,6 +11,7 @@ import { LeadForm } from "@/components/site/LeadForm";
 import { QuoteDialog } from "@/components/site/QuoteDialog";
 import { AreasSection } from "@/components/site/AreasSection";
 import { WapdaWasteCounter } from "@/components/site/WapdaWasteCounter";
+import { ProjectsHomeSection } from "@/components/site/ProjectsHomeSection";
 import { Button } from "@/components/ui/button";
 import { IMG } from "@/lib/images";
 
@@ -130,6 +131,8 @@ const Index = () => {
       />
 
       <GoogleReviews />
+
+      <ProjectsHomeSection />
 
       <AreasSection />
 
