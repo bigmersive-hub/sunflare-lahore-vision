@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { whatsappLink } from "@/lib/contact";
+import { CONTACT, whatsappLink } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { AREAS, AreaData } from "@/data/areas";
 
@@ -70,26 +70,31 @@ export function AreaPageTemplate({ area }: { area: AreaData }) {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  const url = `${SITE_URL}/${area.slug}`;
   const title = `Solar Installation in ${area.name} Lahore`;
   const description = `Big Tech Solar installs premium solar systems in ${area.name}, Lahore. AEDB-certified, LESCO net metering support, lithium batteries & hybrid inverters. Free site survey.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: `Big Tech Solar — ${area.name}`,
-    url,
+    name: CONTACT.brand,
+    url: SITE_URL,
     image: `${SITE_URL}/og-image.jpg`,
     description,
-    telephone: "+92 328 4415567",
+    telephone: CONTACT.phoneDisplay,
     priceRange: "PKR 750,000 - 2,000,000",
     address: {
       "@type": "PostalAddress",
       streetAddress: "96-M LDA Avenue One, Raiwind Road",
       addressLocality: "Lahore",
       addressRegion: "Punjab",
-      addressCountry: "PK",
+      addressCountry: "Pakistan",
     },
+    openingHoursSpecification: [{
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "19:00",
+    }],
     areaServed: { "@type": "Place", name: `${area.name}, Lahore` },
   };
 
