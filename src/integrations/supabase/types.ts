@@ -28,6 +28,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           prize_label: string
           status: Database["public"]["Enums"]["sun_wheel_status"]
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string | null
           code: string
@@ -102,6 +104,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
