@@ -84,7 +84,7 @@ export function AreaPageTemplate({ area }: { area: AreaData }) {
     priceRange: "PKR 750,000 - 2,000,000",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "96-M LDA Avenue One, Raiwind Road",
+      streetAddress: "G7 Future Tower Extension, Jubilee Town LDA, Avenue One",
       addressLocality: "Lahore",
       addressRegion: "Punjab",
       addressCountry: "Pakistan",

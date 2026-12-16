@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <SiteLayout
       title="Contact Us"
-      description="Talk to Big Tech Solar — Lahore's premier solar company. Call, WhatsApp, email, or visit our office at 96-M LDA Avenue One, Raiwind Road."
+      description={`Talk to Big Tech Solar — Lahore's premier solar company. Call, WhatsApp, email, or visit our office at ${CONTACT.address}.`}
     >
       <PageHero
         eyebrow="We're Here to Help"
